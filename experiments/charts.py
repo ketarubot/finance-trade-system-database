@@ -50,12 +50,12 @@ def main():
     print("  글꼴:", FONT)
     s = load("01_index")["states"]; L = ["인덱스 없음", "단일", "복합", "커버링"]; K = ["none", "single", "composite", "covering"]
     fig, ax = plt.subplots(1, 2, figsize=(11, 3.4))
-    for a, k, t in ((ax[0], "hot", "거래 집중 계좌 (10,000건)"), (ax[1], "normal", "일반 계좌 (36건)")):
+    for a, k, t in ((ax[0], "hot", "집중 계좌 (1만 건)"), (ax[1], "normal", "일반 계좌 (36건)")):
         bars(a, L, [s[x][k]["median_ms"] for x in K], lambda v: f"{v:.2f}ms", t, "조회 시간 중앙값 (ms, 로그 눈금)", True)
     done(fig, "1_query_time.png")
     fig, ax = plt.subplots(1, 2, figsize=(11, 3.4))
     bars(ax[0], L, [s[x]["index_mb"] for x in K], lambda v: f"{v:.1f}MB", "추가 저장 공간", "인덱스 크기 (MB)")
-    bars(ax[1], L, [s[x]["insert_median_ms"] for x in K], lambda v: f"{v:.0f}ms", "20,000건 INSERT 시간", "중앙값 (ms)")
+    bars(ax[1], L, [s[x]["insert_median_ms"] for x in K], lambda v: f"{v:.0f}ms", "2만 행 INSERT 시간", "중앙값 (ms)")
     done(fig, "2_index_cost.png")
 
     d = load("03a_withdraw")["load"]; K = ["no_tx", "tx_plain", "for_update", "conditional"]
@@ -69,7 +69,7 @@ def main():
          "ordered_work_inside": "번호순, 외부 작업 안", "ordered_work_outside": "번호순, 외부 작업 밖"}
     fig, ax = plt.subplots(1, 2, figsize=(12, 4.2))
     bars(ax[0], [N[k] for k in K], [med([r["deadlocks"] for r in d[k]]) for k in K], lambda v: f"{v:,.0f}회", "데드락 발생 횟수", "이체 800건당 횟수 (12회 중앙값)")
-    bars(ax[1], [N[k] for k in K], [med([r["tps"] for r in d[k]]) for k in K], lambda v: f"{v:,.0f}건", "초당 완료된 이체", "건/초 (막대: 12회 중앙값, 검은 선: 사분위 범위)",
+    bars(ax[1], [N[k] for k in K], [med([r["tps"] for r in d[k]]) for k in K], lambda v: f"{v:,.0f}건", "처리량", "초당 성공 건수 (막대: 12회 중앙값, 검은 선: 사분위 범위)",
          ranges=[quartiles([r["tps"] for r in d[k]]) for k in K])
     done(fig, "4_deadlock.png")
 
@@ -98,7 +98,7 @@ def main():
     d = load("06_failover")["trials"]; K = ["async_healthy", "async_cut", "semisync_healthy", "semisync_cut"]
     fig, ax = plt.subplots(figsize=(9.5, 3.6))
     bars(ax, ["비동기, 정상 복제 중", "비동기, 복제 수신 끊김", "반동기, 정상 복제 중", "반동기, 복제 수신 끊김"], [med([r["lost"] for r in d[k]]) for k in K],
-         lambda v: f"{v:,.0f}건", "성공으로 응답했지만 서버 전환 뒤 사라진 이체", "건 (막대: 3회 중앙값, 검은 선: 최솟값~최댓값)", ranges=[(min(r["lost"] for r in d[k]), max(r["lost"] for r in d[k])) for k in K])
+         lambda v: f"{v:,.0f}건", "성공했다고 응답했지만 서버 전환 뒤 사라진 이체", "건 (막대: 3회 중앙값, 검은 선: 최솟값~최댓값)", ranges=[(min(r["lost"] for r in d[k]), max(r["lost"] for r in d[k])) for k in K])
     done(fig, "7_failover.png")
 
 
