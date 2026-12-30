@@ -7,11 +7,13 @@ import matplotlib.pyplot as plt
 import matplotlib.ticker
 from matplotlib import font_manager as fm
 
+# Pretendard가 설치되어 있으면 쓰고, 없으면 컨테이너에 든 나눔고딕을 쓴다
 for f in fm.findSystemFonts():
-    if "NanumGothic" in f: fm.fontManager.addfont(f)
+    if any(n in f for n in ("Pretendard-Regular", "Pretendard-SemiBold", "NanumGothic")): fm.fontManager.addfont(f)
+FONT = "Pretendard" if any(f.name == "Pretendard" for f in fm.fontManager.ttflist) else "NanumGothic"
 BLUE, ORANGE, INK, MUTED, GRID, BG = "#257de0", "#f47230", "#191919", "#666666", "#e6e6e6", "#ffffff"
-plt.rcParams.update({"font.family": "NanumGothic", "axes.unicode_minus": False, "figure.facecolor": BG, "axes.facecolor": BG, "savefig.facecolor": BG,
-    "text.color": INK, "axes.labelcolor": MUTED, "xtick.color": MUTED, "ytick.color": INK, "font.size": 11, "axes.titlesize": 12.5, "axes.titleweight": "bold", "axes.titlelocation": "left"})
+plt.rcParams.update({"font.family": FONT, "axes.unicode_minus": False, "figure.facecolor": BG, "axes.facecolor": BG, "savefig.facecolor": BG,
+    "text.color": INK, "axes.labelcolor": MUTED, "xtick.color": MUTED, "ytick.color": INK, "font.size": 11, "axes.titlesize": 12.5, "axes.titleweight": "semibold" if FONT == "Pretendard" else "bold", "axes.titlelocation": "left"})
 load = lambda n: json.loads((RAW / f"{n}.json").read_text())
 OUT = ROOT / "results/charts"
 
@@ -45,6 +47,7 @@ def done(fig, name):
 
 
 def main():
+    print("  글꼴:", FONT)
     s = load("01_index")["states"]; L = ["인덱스 없음", "단일", "복합", "커버링"]; K = ["none", "single", "composite", "covering"]
     fig, ax = plt.subplots(1, 2, figsize=(11, 3.4))
     for a, k, t in ((ax[0], "hot", "거래 집중 계좌 (10,000건)"), (ax[1], "normal", "일반 계좌 (36건)")):
