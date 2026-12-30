@@ -1,0 +1,47 @@
+{
+  "variables": {
+    "version": "8.4.13",
+    "innodb_buffer_pool_size": "1073741824",
+    "innodb_flush_log_at_trx_commit": "1",
+    "sync_binlog": "1",
+    "transaction_isolation": "REPEATABLE-READ",
+    "innodb_lock_wait_timeout": "10",
+    "innodb_deadlock_detect": "ON",
+    "innodb_page_size": "16384",
+    "innodb_redo_log_capacity": "536870912",
+    "log_bin": "ON",
+    "version_compile_machine": "aarch64",
+    "time_zone": "+09:00"
+  },
+  "runner_python": "3.13.18",
+  "machine": "aarch64",
+  "row_counts": {
+    "accounts": 10000,
+    "transfers": 200000,
+    "account_transactions": 400000
+  },
+  "entries_per_account": [
+    {
+      "kind": "hot",
+      "accounts": 4,
+      "min_n": 10000,
+      "avg_n": 10000.0,
+      "max_n": 10000
+    },
+    {
+      "kind": "normal",
+      "accounts": 9996,
+      "min_n": 15,
+      "avg_n": 36.0,
+      "max_n": 63
+    }
+  ],
+  "seed_seconds": 4.7,
+  "integrity": {
+    "negative_balance": 0,
+    "total_diff": 0,
+    "broken_transfers": 0,
+    "orphan_entries": 0,
+    "balance_mismatch": 0
+  }
+}

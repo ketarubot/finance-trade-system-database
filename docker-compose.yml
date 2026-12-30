@@ -1,0 +1,40 @@
+name: bank-lab
+
+services:
+  mysql:
+    image: mysql:8.4.13
+    container_name: bank-lab-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?.env 파일을 먼저 만들어 주세요}
+      TZ: Asia/Seoul
+    ports:
+      - "127.0.0.1:3308:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./mysql/my.cnf:/etc/mysql/conf.d/lab.cnf:ro
+    cpus: 4
+    mem_limit: 3g
+    healthcheck:
+      # 초기화용 임시 서버는 TCP를 열지 않으므로 TCP로 확인한다
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 3s
+      timeout: 3s
+      retries: 60
+
+  runner:
+    build: ./runner
+    image: bank-lab-runner
+    environment:
+      DB_HOST: mysql
+      DB_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      TZ: Asia/Seoul
+    volumes:
+      - .:/lab
+    working_dir: /lab
+    depends_on:
+      mysql:
+        condition: service_healthy
+    profiles: ["tools"]
+
+volumes:
+  mysql-data:

@@ -1,0 +1,622 @@
+{
+  "two_sessions": {
+    "unordered": {
+      "sessions": [
+        "ERROR 1213: Deadlock found when trying to get lock; try restarting transaction",
+        "COMMIT"
+      ],
+      "check": {
+        "negative_balance": 0,
+        "total_diff": 0,
+        "broken_transfers": 0,
+        "orphan_entries": 0,
+        "balance_mismatch": 0
+      }
+    },
+    "ordered": {
+      "sessions": [
+        "COMMIT",
+        "COMMIT"
+      ],
+      "check": {
+        "negative_balance": 0,
+        "total_diff": 0,
+        "broken_transfers": 0,
+        "orphan_entries": 0,
+        "balance_mismatch": 0
+      }
+    }
+  },
+  "load": {
+    "unordered": [
+      {
+        "success": 763,
+        "failed": 37,
+        "deadlocks": 37,
+        "deadlocks_innodb": 37,
+        "seconds": 0.443,
+        "tps": 1723.8,
+        "p50_ms": 8.25,
+        "p95_ms": 15.76,
+        "lock_wait_ms": 5287,
+        "lock_waits": 1316,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 0,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 0
+        }
+      },
+      {
+        "success": 759,
+        "failed": 41,
+        "deadlocks": 41,
+        "deadlocks_innodb": 41,
+        "seconds": 0.445,
+        "tps": 1705.9,
+        "p50_ms": 8.32,
+        "p95_ms": 15.47,
+        "lock_wait_ms": 5393,
+        "lock_waits": 1331,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 0,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 0
+        }
+      },
+      {
+        "success": 771,
+        "failed": 29,
+        "deadlocks": 29,
+        "deadlocks_innodb": 29,
+        "seconds": 0.495,
+        "tps": 1557.1,
+        "p50_ms": 8.98,
+        "p95_ms": 17.64,
+        "lock_wait_ms": 6029,
+        "lock_waits": 1344,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 0,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 0
+        }
+      },
+      {
+        "success": 767,
+        "failed": 33,
+        "deadlocks": 33,
+        "deadlocks_innodb": 33,
+        "seconds": 0.427,
+        "tps": 1796.7,
+        "p50_ms": 8.05,
+        "p95_ms": 14.06,
+        "lock_wait_ms": 5173,
+        "lock_waits": 1363,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 0,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 0
+        }
+      },
+      {
+        "success": 760,
+        "failed": 40,
+        "deadlocks": 40,
+        "deadlocks_innodb": 40,
+        "seconds": 0.493,
+        "tps": 1542.9,
+        "p50_ms": 9.12,
+        "p95_ms": 16.6,
+        "lock_wait_ms": 6044,
+        "lock_waits": 1357,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 0,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 0
+        }
+      }
+    ],
+    "unordered_retry": [
+      {
+        "success": 800,
+        "failed": 0,
+        "deadlocks": 44,
+        "deadlocks_innodb": 44,
+        "seconds": 0.517,
+        "tps": 1547.9,
+        "p50_ms": 9.0,
+        "p95_ms": 20.33,
+        "lock_wait_ms": 6198,
+        "lock_waits": 1398,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 0,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 0
+        }
+      },
+      {
+        "success": 800,
+        "failed": 0,
+        "deadlocks": 46,
+        "deadlocks_innodb": 46,
+        "seconds": 0.531,
+        "tps": 1507.5,
+        "p50_ms": 9.02,
+        "p95_ms": 21.07,
+        "lock_wait_ms": 6365,
+        "lock_waits": 1404,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 0,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 0
+        }
+      },
+      {
+        "success": 800,
+        "failed": 0,
+        "deadlocks": 51,
+        "deadlocks_innodb": 51,
+        "seconds": 0.543,
+        "tps": 1472.0,
+        "p50_ms": 9.44,
+        "p95_ms": 21.25,
+        "lock_wait_ms": 6468,
+        "lock_waits": 1414,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 0,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 0
+        }
+      },
+      {
+        "success": 800,
+        "failed": 0,
+        "deadlocks": 40,
+        "deadlocks_innodb": 40,
+        "seconds": 0.518,
+        "tps": 1545.0,
+        "p50_ms": 9.26,
+        "p95_ms": 17.94,
+        "lock_wait_ms": 6200,
+        "lock_waits": 1412,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 0,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 0
+        }
+      },
+      {
+        "success": 800,
+        "failed": 0,
+        "deadlocks": 34,
+        "deadlocks_innodb": 34,
+        "seconds": 0.532,
+        "tps": 1503.7,
+        "p50_ms": 9.54,
+        "p95_ms": 18.95,
+        "lock_wait_ms": 6476,
+        "lock_waits": 1405,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 0,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 0
+        }
+      }
+    ],
+    "insert_first": [
+      {
+        "success": 251,
+        "failed": 549,
+        "deadlocks": 549,
+        "deadlocks_innodb": 549,
+        "seconds": 0.345,
+        "tps": 727.5,
+        "p50_ms": 6.35,
+        "p95_ms": 11.08,
+        "lock_wait_ms": 2273,
+        "lock_waits": 1749,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 0,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 0
+        }
+      },
+      {
+        "success": 255,
+        "failed": 545,
+        "deadlocks": 545,
+        "deadlocks_innodb": 545,
+        "seconds": 0.34,
+        "tps": 749.6,
+        "p50_ms": 6.12,
+        "p95_ms": 10.83,
+        "lock_wait_ms": 2268,
+        "lock_waits": 1710,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 0,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 0
+        }
+      },
+      {
+        "success": 258,
+        "failed": 542,
+        "deadlocks": 542,
+        "deadlocks_innodb": 542,
+        "seconds": 0.315,
+        "tps": 820.2,
+        "p50_ms": 5.63,
+        "p95_ms": 10.11,
+        "lock_wait_ms": 1897,
+        "lock_waits": 1701,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 0,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 0
+        }
+      },
+      {
+        "success": 256,
+        "failed": 544,
+        "deadlocks": 544,
+        "deadlocks_innodb": 544,
+        "seconds": 0.345,
+        "tps": 741.4,
+        "p50_ms": 6.25,
+        "p95_ms": 11.13,
+        "lock_wait_ms": 2293,
+        "lock_waits": 1718,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 0,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 0
+        }
+      },
+      {
+        "success": 244,
+        "failed": 556,
+        "deadlocks": 556,
+        "deadlocks_innodb": 556,
+        "seconds": 0.463,
+        "tps": 527.6,
+        "p50_ms": 6.63,
+        "p95_ms": 15.43,
+        "lock_wait_ms": 3524,
+        "lock_waits": 1749,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 0,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 0
+        }
+      }
+    ],
+    "ordered": [
+      {
+        "success": 800,
+        "failed": 0,
+        "deadlocks": 0,
+        "deadlocks_innodb": 0,
+        "seconds": 0.482,
+        "tps": 1661.4,
+        "p50_ms": 8.32,
+        "p95_ms": 18.69,
+        "lock_wait_ms": 5552,
+        "lock_waits": 1184,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 0,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 0
+        }
+      },
+      {
+        "success": 800,
+        "failed": 0,
+        "deadlocks": 0,
+        "deadlocks_innodb": 0,
+        "seconds": 0.477,
+        "tps": 1677.2,
+        "p50_ms": 8.24,
+        "p95_ms": 18.6,
+        "lock_wait_ms": 5556,
+        "lock_waits": 1148,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 0,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 0
+        }
+      },
+      {
+        "success": 800,
+        "failed": 0,
+        "deadlocks": 0,
+        "deadlocks_innodb": 0,
+        "seconds": 0.605,
+        "tps": 1322.9,
+        "p50_ms": 10.45,
+        "p95_ms": 26.55,
+        "lock_wait_ms": 7138,
+        "lock_waits": 1135,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 0,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 0
+        }
+      },
+      {
+        "success": 800,
+        "failed": 0,
+        "deadlocks": 0,
+        "deadlocks_innodb": 0,
+        "seconds": 0.476,
+        "tps": 1681.1,
+        "p50_ms": 7.67,
+        "p95_ms": 18.72,
+        "lock_wait_ms": 5459,
+        "lock_waits": 1135,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 0,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 0
+        }
+      },
+      {
+        "success": 800,
+        "failed": 0,
+        "deadlocks": 0,
+        "deadlocks_innodb": 0,
+        "seconds": 0.52,
+        "tps": 1537.3,
+        "p50_ms": 8.52,
+        "p95_ms": 21.51,
+        "lock_wait_ms": 6161,
+        "lock_waits": 1154,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 0,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 0
+        }
+      }
+    ],
+    "ordered_work_inside": [
+      {
+        "success": 800,
+        "failed": 0,
+        "deadlocks": 0,
+        "deadlocks_innodb": 0,
+        "seconds": 3.526,
+        "tps": 226.9,
+        "p50_ms": 61.52,
+        "p95_ms": 137.91,
+        "lock_wait_ms": 43112,
+        "lock_waits": 1154,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 0,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 0
+        }
+      },
+      {
+        "success": 800,
+        "failed": 0,
+        "deadlocks": 0,
+        "deadlocks_innodb": 0,
+        "seconds": 3.617,
+        "tps": 221.2,
+        "p50_ms": 69.93,
+        "p95_ms": 131.98,
+        "lock_wait_ms": 44405,
+        "lock_waits": 1164,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 0,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 0
+        }
+      },
+      {
+        "success": 800,
+        "failed": 0,
+        "deadlocks": 0,
+        "deadlocks_innodb": 0,
+        "seconds": 3.643,
+        "tps": 219.6,
+        "p50_ms": 61.76,
+        "p95_ms": 148.64,
+        "lock_wait_ms": 45063,
+        "lock_waits": 1150,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 0,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 0
+        }
+      },
+      {
+        "success": 800,
+        "failed": 0,
+        "deadlocks": 0,
+        "deadlocks_innodb": 0,
+        "seconds": 3.658,
+        "tps": 218.7,
+        "p50_ms": 63.51,
+        "p95_ms": 146.74,
+        "lock_wait_ms": 44339,
+        "lock_waits": 1128,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 0,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 0
+        }
+      },
+      {
+        "success": 800,
+        "failed": 0,
+        "deadlocks": 0,
+        "deadlocks_innodb": 0,
+        "seconds": 3.734,
+        "tps": 214.3,
+        "p50_ms": 64.95,
+        "p95_ms": 140.79,
+        "lock_wait_ms": 44871,
+        "lock_waits": 1171,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 0,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 0
+        }
+      }
+    ],
+    "ordered_work_outside": [
+      {
+        "success": 800,
+        "failed": 0,
+        "deadlocks": 0,
+        "deadlocks_innodb": 0,
+        "seconds": 0.603,
+        "tps": 1327.3,
+        "p50_ms": 11.42,
+        "p95_ms": 14.08,
+        "lock_wait_ms": 355,
+        "lock_waits": 403,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 0,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 0
+        }
+      },
+      {
+        "success": 800,
+        "failed": 0,
+        "deadlocks": 0,
+        "deadlocks_innodb": 0,
+        "seconds": 1.216,
+        "tps": 658.0,
+        "p50_ms": 18.32,
+        "p95_ms": 50.19,
+        "lock_wait_ms": 7617,
+        "lock_waits": 839,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 0,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 0
+        }
+      },
+      {
+        "success": 800,
+        "failed": 0,
+        "deadlocks": 0,
+        "deadlocks_innodb": 0,
+        "seconds": 0.588,
+        "tps": 1361.1,
+        "p50_ms": 11.15,
+        "p95_ms": 13.44,
+        "lock_wait_ms": 247,
+        "lock_waits": 318,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 0,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 0
+        }
+      },
+      {
+        "success": 800,
+        "failed": 0,
+        "deadlocks": 0,
+        "deadlocks_innodb": 0,
+        "seconds": 0.588,
+        "tps": 1359.7,
+        "p50_ms": 11.16,
+        "p95_ms": 13.11,
+        "lock_wait_ms": 270,
+        "lock_waits": 345,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 0,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 0
+        }
+      },
+      {
+        "success": 800,
+        "failed": 0,
+        "deadlocks": 0,
+        "deadlocks_innodb": 0,
+        "seconds": 0.598,
+        "tps": 1337.4,
+        "p50_ms": 11.35,
+        "p95_ms": 13.44,
+        "lock_wait_ms": 296,
+        "lock_waits": 380,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 0,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 0
+        }
+      }
+    ]
+  },
+  "load_config": {
+    "threads": 16,
+    "requests": 800,
+    "accounts": 10,
+    "max_retry": 5,
+    "work_ms": 10.0,
+    "rounds": 5
+  }
+}

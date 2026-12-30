@@ -1,0 +1,58 @@
+LATEST DETECTED DEADLOCK
+------------------------
+2026-12-30 19:48:41 281471755480832
+*** (1) TRANSACTION:
+TRANSACTION 54579, ACTIVE 0 sec starting index read
+mysql tables in use 1, locked 1
+LOCK WAIT 3 lock struct(s), heap size 1128, 2 row lock(s)
+MySQL thread id 389, OS thread handle 281471555374848, query id 107050 172.22.0.3 root statistics
+SELECT balance FROM accounts WHERE account_id=101 FOR UPDATE
+
+*** (1) HOLDS THE LOCK(S):
+RECORD LOCKS space id 2 page no 5 n bits 488 index PRIMARY of table `bank`.`accounts` trx id 54579 lock_mode X locks rec but not gap
+Record lock, heap no 103 PHYSICAL RECORD: n_fields 5; compact format; info bits 0
+ 0: len 4; hex 80000066; asc    f;;
+ 1: len 6; hex 000000000b13; asc       ;;
+ 2: len 7; hex 02000001b70176; asc       v;;
+ 3: len 7; hex 8000004ba34800; asc    K H ;;
+ 4: len 6; hex 414354495645; asc ACTIVE;;
+
+
+*** (1) WAITING FOR THIS LOCK TO BE GRANTED:
+RECORD LOCKS space id 2 page no 5 n bits 488 index PRIMARY of table `bank`.`accounts` trx id 54579 lock_mode X locks rec but not gap waiting
+Record lock, heap no 102 PHYSICAL RECORD: n_fields 5; compact format; info bits 0
+ 0: len 4; hex 80000065; asc    e;;
+ 1: len 6; hex 00000000d529; asc      );;
+ 2: len 7; hex 020000008703db; asc        ;;
+ 3: len 7; hex 800000424ca800; asc    BL  ;;
+ 4: len 6; hex 414354495645; asc ACTIVE;;
+
+
+*** (2) TRANSACTION:
+TRANSACTION 54580, ACTIVE 0 sec starting index read
+mysql tables in use 1, locked 1
+LOCK WAIT 3 lock struct(s), heap size 1128, 2 row lock(s)
+MySQL thread id 388, OS thread handle 281471556493056, query id 107051 172.22.0.3 root statistics
+SELECT balance FROM accounts WHERE account_id=102 FOR UPDATE
+
+*** (2) HOLDS THE LOCK(S):
+RECORD LOCKS space id 2 page no 5 n bits 488 index PRIMARY of table `bank`.`accounts` trx id 54580 lock_mode X locks rec but not gap
+Record lock, heap no 102 PHYSICAL RECORD: n_fields 5; compact format; info bits 0
+ 0: len 4; hex 80000065; asc    e;;
+ 1: len 6; hex 00000000d529; asc      );;
+ 2: len 7; hex 020000008703db; asc        ;;
+ 3: len 7; hex 800000424ca800; asc    BL  ;;
+ 4: len 6; hex 414354495645; asc ACTIVE;;
+
+
+*** (2) WAITING FOR THIS LOCK TO BE GRANTED:
+RECORD LOCKS space id 2 page no 5 n bits 488 index PRIMARY of table `bank`.`accounts` trx id 54580 lock_mode X locks rec but not gap waiting
+Record lock, heap no 103 PHYSICAL RECORD: n_fields 5; compact format; info bits 0
+ 0: len 4; hex 80000066; asc    f;;
+ 1: len 6; hex 000000000b13; asc       ;;
+ 2: len 7; hex 02000001b70176; asc       v;;
+ 3: len 7; hex 8000004ba34800; asc    K H ;;
+ 4: len 6; hex 414354495645; asc ACTIVE;;
+
+*** WE ROLL BACK TRANSACTION (2)
+------------

@@ -1,0 +1,466 @@
+{
+  "initial_balance": 100000,
+  "single": {
+    "normal": {
+      "none": {
+        "success": true,
+        "error": null,
+        "steps": [
+          [
+            "출금 UPDATE",
+            1
+          ],
+          [
+            "입금 UPDATE",
+            1
+          ],
+          [
+            "기록 INSERT",
+            3
+          ]
+        ],
+        "a": 70000,
+        "b": 130000,
+        "transfers": 1,
+        "entries": 2,
+        "failures": 0,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 0,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 0
+        }
+      },
+      "commit_anyway": {
+        "success": true,
+        "error": null,
+        "steps": [
+          [
+            "출금 UPDATE",
+            1
+          ],
+          [
+            "입금 UPDATE",
+            1
+          ],
+          [
+            "기록 INSERT",
+            3
+          ]
+        ],
+        "a": 70000,
+        "b": 130000,
+        "transfers": 1,
+        "entries": 2,
+        "failures": 0,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 0,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 0
+        }
+      },
+      "rollback": {
+        "success": true,
+        "error": null,
+        "steps": [
+          [
+            "출금 UPDATE",
+            1
+          ],
+          [
+            "입금 UPDATE",
+            1
+          ],
+          [
+            "기록 INSERT",
+            3
+          ]
+        ],
+        "a": 70000,
+        "b": 130000,
+        "transfers": 1,
+        "entries": 2,
+        "failures": 0,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 0,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 0
+        }
+      }
+    },
+    "interrupted": {
+      "none": {
+        "success": false,
+        "error": "연결 끊김",
+        "steps": [
+          [
+            "출금 UPDATE",
+            1
+          ]
+        ],
+        "a": 70000,
+        "b": 100000,
+        "transfers": 0,
+        "entries": 0,
+        "failures": 0,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": -30000,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 1
+        }
+      },
+      "commit_anyway": {
+        "success": false,
+        "error": "연결 끊김",
+        "steps": [
+          [
+            "출금 UPDATE",
+            1
+          ]
+        ],
+        "a": 100000,
+        "b": 100000,
+        "transfers": 0,
+        "entries": 0,
+        "failures": 0,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 0,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 0
+        }
+      },
+      "rollback": {
+        "success": false,
+        "error": "연결 끊김",
+        "steps": [
+          [
+            "출금 UPDATE",
+            1
+          ]
+        ],
+        "a": 100000,
+        "b": 100000,
+        "transfers": 0,
+        "entries": 0,
+        "failures": 0,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 0,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 0
+        }
+      }
+    },
+    "insufficient": {
+      "none": {
+        "success": true,
+        "error": null,
+        "steps": [
+          [
+            "출금 UPDATE",
+            0
+          ],
+          [
+            "입금 UPDATE",
+            1
+          ],
+          [
+            "기록 INSERT",
+            3
+          ]
+        ],
+        "a": 100000,
+        "b": 600000,
+        "transfers": 1,
+        "entries": 2,
+        "failures": 0,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 500000,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 1
+        }
+      },
+      "commit_anyway": {
+        "success": true,
+        "error": null,
+        "steps": [
+          [
+            "출금 UPDATE",
+            0
+          ],
+          [
+            "입금 UPDATE",
+            1
+          ],
+          [
+            "기록 INSERT",
+            3
+          ]
+        ],
+        "a": 100000,
+        "b": 600000,
+        "transfers": 1,
+        "entries": 2,
+        "failures": 0,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 500000,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 1
+        }
+      },
+      "rollback": {
+        "success": false,
+        "error": "잔액 부족",
+        "steps": [
+          [
+            "출금 UPDATE",
+            0
+          ]
+        ],
+        "a": 100000,
+        "b": 100000,
+        "transfers": 0,
+        "entries": 0,
+        "failures": 1,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 0,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 0
+        }
+      }
+    },
+    "no_receiver": {
+      "none": {
+        "success": false,
+        "error": "ERROR 1452",
+        "steps": [
+          [
+            "출금 UPDATE",
+            1
+          ],
+          [
+            "입금 UPDATE",
+            0
+          ]
+        ],
+        "a": 70000,
+        "b": 100000,
+        "transfers": 0,
+        "entries": 0,
+        "failures": 0,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": -30000,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 1
+        }
+      },
+      "commit_anyway": {
+        "success": false,
+        "error": "ERROR 1452",
+        "steps": [
+          [
+            "출금 UPDATE",
+            1
+          ],
+          [
+            "입금 UPDATE",
+            0
+          ]
+        ],
+        "a": 70000,
+        "b": 100000,
+        "transfers": 0,
+        "entries": 0,
+        "failures": 0,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": -30000,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 1
+        }
+      },
+      "rollback": {
+        "success": false,
+        "error": "수취 계좌 없음",
+        "steps": [
+          [
+            "출금 UPDATE",
+            1
+          ],
+          [
+            "입금 UPDATE",
+            0
+          ]
+        ],
+        "a": 100000,
+        "b": 100000,
+        "transfers": 0,
+        "entries": 0,
+        "failures": 1,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 0,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 0
+        }
+      }
+    },
+    "bad_amount": {
+      "none": {
+        "success": false,
+        "error": "ERROR 3819",
+        "steps": [
+          [
+            "출금 UPDATE",
+            1
+          ],
+          [
+            "입금 UPDATE",
+            1
+          ]
+        ],
+        "a": 150000,
+        "b": 50000,
+        "transfers": 0,
+        "entries": 0,
+        "failures": 0,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 0,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 2
+        }
+      },
+      "commit_anyway": {
+        "success": false,
+        "error": "ERROR 3819",
+        "steps": [
+          [
+            "출금 UPDATE",
+            1
+          ],
+          [
+            "입금 UPDATE",
+            1
+          ]
+        ],
+        "a": 150000,
+        "b": 50000,
+        "transfers": 0,
+        "entries": 0,
+        "failures": 0,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 0,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 2
+        }
+      },
+      "rollback": {
+        "success": false,
+        "error": "ERROR 3819",
+        "steps": [
+          [
+            "출금 UPDATE",
+            1
+          ],
+          [
+            "입금 UPDATE",
+            1
+          ]
+        ],
+        "a": 100000,
+        "b": 100000,
+        "transfers": 0,
+        "entries": 0,
+        "failures": 1,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 0,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 0
+        }
+      }
+    }
+  },
+  "workload": {
+    "none": {
+      "reported_success": 850,
+      "reported_failure": 150,
+      "reasons": {
+        "처리 중단": 50,
+        "ERROR 1452": 50,
+        "ERROR 3819": 50
+      },
+      "saved_transfers": 850,
+      "failures_logged": 0,
+      "check": {
+        "negative_balance": 0,
+        "total_diff": 44999000000,
+        "broken_transfers": 0,
+        "orphan_entries": 0,
+        "balance_mismatch": 250
+      }
+    },
+    "commit_anyway": {
+      "reported_success": 850,
+      "reported_failure": 150,
+      "reasons": {
+        "처리 중단": 50,
+        "ERROR 1452": 50,
+        "ERROR 3819": 50
+      },
+      "saved_transfers": 850,
+      "failures_logged": 0,
+      "check": {
+        "negative_balance": 0,
+        "total_diff": 44999000000,
+        "broken_transfers": 0,
+        "orphan_entries": 0,
+        "balance_mismatch": 250
+      }
+    },
+    "rollback": {
+      "reported_success": 800,
+      "reported_failure": 200,
+      "reasons": {
+        "처리 중단": 50,
+        "잔액 부족": 50,
+        "수취 계좌 없음": 50,
+        "ERROR 3819": 50
+      },
+      "saved_transfers": 800,
+      "failures_logged": 200,
+      "check": {
+        "negative_balance": 0,
+        "total_diff": 0,
+        "broken_transfers": 0,
+        "orphan_entries": 0,
+        "balance_mismatch": 0
+      }
+    }
+  }
+}

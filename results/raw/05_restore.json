@@ -1,0 +1,56 @@
+{
+  "dump_ms": 591,
+  "restore_ms": 4397,
+  "file_mb": 39.9,
+  "identical": true,
+  "databases": {
+    "bank": {
+      "rows": {
+        "accounts": 10000,
+        "transfers": 200000,
+        "account_transactions": 400000,
+        "opening_balances": 10000
+      },
+      "checksum": {
+        "accounts": 2804213017,
+        "transfers": 105689299,
+        "account_transactions": 2183050354,
+        "opening_balances": 1530577834
+      },
+      "sum_balance": 53980000000,
+      "sum_amount": 10098234000,
+      "constraints": 19,
+      "check": {
+        "negative_balance": 0,
+        "total_diff": 0,
+        "broken_transfers": 0,
+        "orphan_entries": 0,
+        "balance_mismatch": 0
+      }
+    },
+    "bank_restore": {
+      "rows": {
+        "accounts": 10000,
+        "transfers": 200000,
+        "account_transactions": 400000,
+        "opening_balances": 10000
+      },
+      "checksum": {
+        "accounts": 2804213017,
+        "transfers": 105689299,
+        "account_transactions": 2183050354,
+        "opening_balances": 1530577834
+      },
+      "sum_balance": 53980000000,
+      "sum_amount": 10098234000,
+      "constraints": 19,
+      "check": {
+        "negative_balance": 0,
+        "total_diff": 0,
+        "broken_transfers": 0,
+        "orphan_entries": 0,
+        "balance_mismatch": 0
+      }
+    }
+  }
+}

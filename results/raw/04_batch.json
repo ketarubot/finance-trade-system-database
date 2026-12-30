@@ -1,0 +1,286 @@
+{
+  "total": 2000,
+  "chunk": 100,
+  "amount": 1000,
+  "strategies": {
+    "checkpoint_first": {
+      "checkpoint_after_crash": 1100,
+      "applied_before_resume": 1000,
+      "resume": {
+        "start_after": 1100,
+        "skipped": 0,
+        "applied": 900
+      },
+      "resume_ms": 236.4,
+      "targets": 2000,
+      "missing": 100,
+      "duplicated": 0,
+      "applied": 1900,
+      "check": {
+        "negative_balance": 0,
+        "total_diff": 0,
+        "broken_transfers": 0,
+        "orphan_entries": 0,
+        "balance_mismatch": 0
+      }
+    },
+    "data_first_no_unique": {
+      "checkpoint_after_crash": 1000,
+      "applied_before_resume": 1100,
+      "resume": {
+        "start_after": 1000,
+        "skipped": 0,
+        "applied": 1000
+      },
+      "resume_ms": 240.2,
+      "targets": 2000,
+      "missing": 0,
+      "duplicated": 100,
+      "applied": 2100,
+      "check": {
+        "negative_balance": 0,
+        "total_diff": 0,
+        "broken_transfers": 0,
+        "orphan_entries": 0,
+        "balance_mismatch": 0
+      }
+    },
+    "data_first_unique": {
+      "checkpoint_after_crash": 1000,
+      "applied_before_resume": 1100,
+      "resume": {
+        "start_after": 1000,
+        "skipped": 100,
+        "applied": 900
+      },
+      "resume_ms": 240.0,
+      "targets": 2000,
+      "missing": 0,
+      "duplicated": 0,
+      "applied": 2000,
+      "check": {
+        "negative_balance": 0,
+        "total_diff": 0,
+        "broken_transfers": 0,
+        "orphan_entries": 0,
+        "balance_mismatch": 0
+      }
+    },
+    "same_tx": {
+      "checkpoint_after_crash": 1000,
+      "applied_before_resume": 1000,
+      "resume": {
+        "start_after": 1000,
+        "skipped": 0,
+        "applied": 1000
+      },
+      "resume_ms": 311.6,
+      "targets": 2000,
+      "missing": 0,
+      "duplicated": 0,
+      "applied": 2000,
+      "check": {
+        "negative_balance": 0,
+        "total_diff": 0,
+        "broken_transfers": 0,
+        "orphan_entries": 0,
+        "balance_mismatch": 0
+      }
+    }
+  },
+  "random_kill": [
+    {
+      "kill_item": 1052,
+      "checkpoint_after_crash": 1000,
+      "applied_before_resume": 1000,
+      "resume": {
+        "start_after": 1000,
+        "skipped": 0,
+        "applied": 1000
+      },
+      "resume_ms": 315.0,
+      "targets": 2000,
+      "missing": 0,
+      "duplicated": 0,
+      "applied": 2000,
+      "check": {
+        "negative_balance": 0,
+        "total_diff": 0,
+        "broken_transfers": 0,
+        "orphan_entries": 0,
+        "balance_mismatch": 0
+      }
+    },
+    {
+      "kill_item": 510,
+      "checkpoint_after_crash": 500,
+      "applied_before_resume": 500,
+      "resume": {
+        "start_after": 500,
+        "skipped": 0,
+        "applied": 1500
+      },
+      "resume_ms": 359.5,
+      "targets": 2000,
+      "missing": 0,
+      "duplicated": 0,
+      "applied": 2000,
+      "check": {
+        "negative_balance": 0,
+        "total_diff": 0,
+        "broken_transfers": 0,
+        "orphan_entries": 0,
+        "balance_mismatch": 0
+      }
+    },
+    {
+      "kill_item": 840,
+      "checkpoint_after_crash": 800,
+      "applied_before_resume": 800,
+      "resume": {
+        "start_after": 800,
+        "skipped": 0,
+        "applied": 1200
+      },
+      "resume_ms": 302.7,
+      "targets": 2000,
+      "missing": 0,
+      "duplicated": 0,
+      "applied": 2000,
+      "check": {
+        "negative_balance": 0,
+        "total_diff": 0,
+        "broken_transfers": 0,
+        "orphan_entries": 0,
+        "balance_mismatch": 0
+      }
+    },
+    {
+      "kill_item": 1762,
+      "checkpoint_after_crash": 1700,
+      "applied_before_resume": 1700,
+      "resume": {
+        "start_after": 1700,
+        "skipped": 0,
+        "applied": 300
+      },
+      "resume_ms": 100.5,
+      "targets": 2000,
+      "missing": 0,
+      "duplicated": 0,
+      "applied": 2000,
+      "check": {
+        "negative_balance": 0,
+        "total_diff": 0,
+        "broken_transfers": 0,
+        "orphan_entries": 0,
+        "balance_mismatch": 0
+      }
+    },
+    {
+      "kill_item": 819,
+      "checkpoint_after_crash": 800,
+      "applied_before_resume": 800,
+      "resume": {
+        "start_after": 800,
+        "skipped": 0,
+        "applied": 1200
+      },
+      "resume_ms": 273.5,
+      "targets": 2000,
+      "missing": 0,
+      "duplicated": 0,
+      "applied": 2000,
+      "check": {
+        "negative_balance": 0,
+        "total_diff": 0,
+        "broken_transfers": 0,
+        "orphan_entries": 0,
+        "balance_mismatch": 0
+      }
+    }
+  ],
+  "recovery": {
+    "kill_item": 1850,
+    "resume_ms": [
+      102.8,
+      63.4,
+      76.4,
+      73.7,
+      75.8
+    ],
+    "full_restart_ms": [
+      296.4,
+      274.1,
+      253.0,
+      302.8,
+      283.2
+    ]
+  },
+  "duplicate_request": {
+    "no_unique_sequential": {
+      "applied": [
+        true,
+        true
+      ],
+      "a": 40000,
+      "b": 160000,
+      "transfers": 2,
+      "check": {
+        "negative_balance": 0,
+        "total_diff": 0,
+        "broken_transfers": 0,
+        "orphan_entries": 0,
+        "balance_mismatch": 0
+      }
+    },
+    "no_unique_concurrent": {
+      "applied": [
+        true,
+        true
+      ],
+      "a": 40000,
+      "b": 160000,
+      "transfers": 2,
+      "check": {
+        "negative_balance": 0,
+        "total_diff": 0,
+        "broken_transfers": 0,
+        "orphan_entries": 0,
+        "balance_mismatch": 0
+      }
+    },
+    "unique_sequential": {
+      "applied": [
+        true,
+        false
+      ],
+      "a": 70000,
+      "b": 130000,
+      "transfers": 1,
+      "check": {
+        "negative_balance": 0,
+        "total_diff": 0,
+        "broken_transfers": 0,
+        "orphan_entries": 0,
+        "balance_mismatch": 0
+      }
+    },
+    "unique_concurrent": {
+      "applied": [
+        true,
+        false
+      ],
+      "a": 70000,
+      "b": 130000,
+      "transfers": 1,
+      "check": {
+        "negative_balance": 0,
+        "total_diff": 0,
+        "broken_transfers": 0,
+        "orphan_entries": 0,
+        "balance_mismatch": 0
+      }
+    }
+  }
+}

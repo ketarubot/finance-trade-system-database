@@ -1,0 +1,5 @@
+.env
+backup/
+report/
+__pycache__/
+.DS_Store

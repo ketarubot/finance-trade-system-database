@@ -1,0 +1,517 @@
+{
+  "query": "SELECT entry_id, direction, amount, created_at FROM tx_lab WHERE account_id = %s ORDER BY created_at DESC LIMIT 50",
+  "accounts": {
+    "normal": {
+      "account_id": 3489,
+      "n": 36
+    },
+    "hot": {
+      "account_id": 1,
+      "n": 10000
+    }
+  },
+  "runs": 30,
+  "insert_rows": 20000,
+  "insert_rounds": 5,
+  "states": {
+    "none": {
+      "index": null,
+      "insert_ms": [
+        42.3,
+        37.9,
+        37.9,
+        40.9,
+        46.8
+      ],
+      "show_index": [
+        [
+          "PRIMARY",
+          1,
+          "entry_id"
+        ]
+      ],
+      "table_mb": 22.56,
+      "index_mb": 0.0,
+      "normal": {
+        "median_ms": 31.5103,
+        "min_ms": 31.2567,
+        "max_ms": 32.5565,
+        "rows_examined": 400036,
+        "innodb_rows_read": 400000,
+        "page_requests_by_limit": {
+          "50": 1551,
+          "500": 1551
+        },
+        "rows_returned": 36,
+        "explain_type": "ALL",
+        "explain_key": null,
+        "explain_extra": "Using where; Using filesort",
+        "explain_analyze": "-> Limit: 50 row(s)  (cost=40254 rows=50) (actual time=44..44 rows=36 loops=1)\n    -> Sort: tx_lab.created_at DESC, limit input to 50 row(s) per chunk  (cost=40254 rows=398930) (actual time=44..44 rows=36 loops=1)\n        -> Filter: (tx_lab.account_id = 3489)  (cost=40254 rows=398930) (actual time=0.406..44 rows=36 loops=1)\n            -> Table scan on tx_lab  (cost=40254 rows=398930) (actual time=0.202..33.3 rows=400000 loops=1)\n",
+        "samples_ms": [
+          31.627625,
+          31.770458,
+          31.863042,
+          32.393625,
+          31.397916,
+          31.542667,
+          31.346167,
+          31.679166,
+          32.222542,
+          32.278292,
+          32.536292,
+          31.672542,
+          31.825167,
+          32.556458,
+          31.256667,
+          31.575917,
+          31.563959,
+          31.420042,
+          31.390959,
+          31.397916,
+          31.43,
+          31.342875,
+          31.292417,
+          31.599875,
+          31.327209,
+          31.300333,
+          31.455167,
+          31.478,
+          31.2835,
+          31.263458
+        ]
+      },
+      "hot": {
+        "median_ms": 30.842,
+        "min_ms": 30.2985,
+        "max_ms": 33.0926,
+        "rows_examined": 400050,
+        "innodb_rows_read": 400000,
+        "page_requests_by_limit": {
+          "50": 1551,
+          "500": 1551
+        },
+        "rows_returned": 50,
+        "explain_type": "ALL",
+        "explain_key": null,
+        "explain_extra": "Using where; Using filesort",
+        "explain_analyze": "-> Limit: 50 row(s)  (cost=40254 rows=50) (actual time=44..44 rows=50 loops=1)\n    -> Sort: tx_lab.created_at DESC, limit input to 50 row(s) per chunk  (cost=40254 rows=398930) (actual time=44..44 rows=50 loops=1)\n        -> Filter: (tx_lab.account_id = 1)  (cost=40254 rows=398930) (actual time=0.213..43.2 rows=10000 loops=1)\n            -> Table scan on tx_lab  (cost=40254 rows=398930) (actual time=0.207..33.7 rows=400000 loops=1)\n",
+        "samples_ms": [
+          31.292041,
+          30.577375,
+          31.658,
+          30.683125,
+          30.2985,
+          30.837166,
+          31.425958,
+          30.857208,
+          30.335584,
+          30.414875,
+          31.505833,
+          31.23675,
+          30.846833,
+          30.4555,
+          30.506542,
+          30.525667,
+          31.924917,
+          32.830166,
+          30.920833,
+          32.063875,
+          30.805916,
+          30.804625,
+          30.955208,
+          30.952833,
+          31.125292,
+          30.672625,
+          30.646458,
+          30.416375,
+          30.471958,
+          33.092583
+        ]
+      },
+      "insert_median_ms": 40.9
+    },
+    "single": {
+      "index": "(account_id)",
+      "insert_ms": [
+        87.2,
+        96.1,
+        106.4,
+        79.1,
+        94.1
+      ],
+      "show_index": [
+        [
+          "PRIMARY",
+          1,
+          "entry_id"
+        ],
+        [
+          "idx_lab",
+          1,
+          "account_id"
+        ]
+      ],
+      "table_mb": 22.56,
+      "index_mb": 8.52,
+      "normal": {
+        "median_ms": 0.0477,
+        "min_ms": 0.0432,
+        "max_ms": 0.0765,
+        "rows_examined": 72,
+        "innodb_rows_read": 36,
+        "page_requests_by_limit": {
+          "50": 151,
+          "500": 151
+        },
+        "rows_returned": 36,
+        "explain_type": "ref",
+        "explain_key": "idx_lab",
+        "explain_extra": "Using filesort",
+        "explain_analyze": "-> Limit: 50 row(s)  (cost=12.6 rows=36) (actual time=0.026..0.0282 rows=36 loops=1)\n    -> Sort: tx_lab.created_at DESC, limit input to 50 row(s) per chunk  (cost=12.6 rows=36) (actual time=0.0258..0.027 rows=36 loops=1)\n        -> Index lookup on tx_lab using idx_lab (account_id=3489)  (cost=12.6 rows=36) (actual time=0.0209..0.022 rows=36 loops=1)\n",
+        "samples_ms": [
+          0.046,
+          0.055416,
+          0.044917,
+          0.04425,
+          0.055625,
+          0.044333,
+          0.044084,
+          0.043792,
+          0.0435,
+          0.047708,
+          0.045667,
+          0.054625,
+          0.0435,
+          0.043417,
+          0.054333,
+          0.054083,
+          0.049334,
+          0.048625,
+          0.054167,
+          0.043917,
+          0.04325,
+          0.076542,
+          0.062625,
+          0.04775,
+          0.057708,
+          0.046375,
+          0.044791,
+          0.074542,
+          0.0595,
+          0.055708
+        ]
+      },
+      "hot": {
+        "median_ms": 6.4862,
+        "min_ms": 5.7165,
+        "max_ms": 7.076,
+        "rows_examined": 10050,
+        "innodb_rows_read": 10000,
+        "page_requests_by_limit": {
+          "50": 40027,
+          "500": 40027
+        },
+        "rows_returned": 50,
+        "explain_type": "ref",
+        "explain_key": "idx_lab",
+        "explain_extra": "Using filesort",
+        "explain_analyze": "-> Limit: 50 row(s)  (cost=2883 rows=50) (actual time=6.1..6.11 rows=50 loops=1)\n    -> Sort: tx_lab.created_at DESC, limit input to 50 row(s) per chunk  (cost=2883 rows=17998) (actual time=6.1..6.1 rows=50 loops=1)\n        -> Index lookup on tx_lab using idx_lab (account_id=1)  (cost=2883 rows=17998) (actual time=0.947..5.4 rows=10000 loops=1)\n",
+        "samples_ms": [
+          6.534292,
+          6.160167,
+          6.99175,
+          6.296833,
+          7.076,
+          6.520375,
+          6.640291,
+          6.556833,
+          6.322208,
+          6.654916,
+          6.096584,
+          6.548,
+          6.206541,
+          6.7415,
+          6.726834,
+          6.08375,
+          6.758833,
+          6.289917,
+          6.363125,
+          6.696583,
+          6.22325,
+          6.739041,
+          6.149291,
+          6.452083,
+          6.553666,
+          6.260958,
+          6.532792,
+          5.882208,
+          5.7165,
+          5.78975
+        ]
+      },
+      "insert_median_ms": 94.1
+    },
+    "composite": {
+      "index": "(account_id, created_at)",
+      "insert_ms": [
+        114.9,
+        102.1,
+        100.3,
+        100.3,
+        131.7
+      ],
+      "show_index": [
+        [
+          "PRIMARY",
+          1,
+          "entry_id"
+        ],
+        [
+          "idx_lab",
+          1,
+          "account_id"
+        ],
+        [
+          "idx_lab",
+          2,
+          "created_at"
+        ]
+      ],
+      "table_mb": 22.56,
+      "index_mb": 11.55,
+      "normal": {
+        "median_ms": 0.0718,
+        "min_ms": 0.0622,
+        "max_ms": 0.1069,
+        "rows_examined": 36,
+        "innodb_rows_read": 37,
+        "page_requests_by_limit": {
+          "50": 301,
+          "500": 301
+        },
+        "rows_returned": 36,
+        "explain_type": "ref",
+        "explain_key": "idx_lab",
+        "explain_extra": "Backward index scan",
+        "explain_analyze": "-> Limit: 50 row(s)  (cost=12.6 rows=36) (actual time=0.0226..0.0455 rows=36 loops=1)\n    -> Index lookup on tx_lab using idx_lab (account_id=3489) (reverse)  (cost=12.6 rows=36) (actual time=0.0222..0.044 rows=36 loops=1)\n",
+        "samples_ms": [
+          0.0765,
+          0.064709,
+          0.064167,
+          0.074459,
+          0.064208,
+          0.063584,
+          0.063917,
+          0.062917,
+          0.106875,
+          0.085167,
+          0.076416,
+          0.065375,
+          0.072625,
+          0.063125,
+          0.062458,
+          0.079,
+          0.080875,
+          0.074958,
+          0.088458,
+          0.077917,
+          0.072708,
+          0.080458,
+          0.072375,
+          0.063084,
+          0.071208,
+          0.072459,
+          0.062625,
+          0.06225,
+          0.062458,
+          0.062209
+        ]
+      },
+      "hot": {
+        "median_ms": 0.9698,
+        "min_ms": 0.9314,
+        "max_ms": 1.1605,
+        "rows_examined": 50,
+        "innodb_rows_read": 50,
+        "page_requests_by_limit": {
+          "50": 7660,
+          "500": 7660
+        },
+        "rows_returned": 50,
+        "explain_type": "ref",
+        "explain_key": "idx_lab",
+        "explain_extra": "Backward index scan",
+        "explain_analyze": "-> Limit: 50 row(s)  (cost=2991 rows=50) (actual time=0.957..0.961 rows=50 loops=1)\n    -> Index lookup on tx_lab using idx_lab (account_id=1) (reverse)  (cost=2991 rows=19078) (actual time=0.957..0.959 rows=50 loops=1)\n",
+        "samples_ms": [
+          0.968292,
+          0.954791,
+          0.962041,
+          0.956375,
+          0.957833,
+          0.959666,
+          0.957458,
+          0.945625,
+          0.931417,
+          0.939208,
+          0.935125,
+          0.939625,
+          0.97225,
+          0.971208,
+          0.975333,
+          0.958125,
+          0.964958,
+          0.965834,
+          0.98675,
+          1.067709,
+          1.0555,
+          1.037833,
+          1.0385,
+          1.03525,
+          1.022291,
+          1.015125,
+          1.015791,
+          1.1605,
+          1.086292,
+          1.100625
+        ]
+      },
+      "insert_median_ms": 102.1
+    },
+    "covering": {
+      "index": "(account_id, created_at, direction, amount)",
+      "insert_ms": [
+        138.7,
+        118.7,
+        111.2,
+        160.6,
+        119.1
+      ],
+      "show_index": [
+        [
+          "PRIMARY",
+          1,
+          "entry_id"
+        ],
+        [
+          "idx_lab",
+          1,
+          "account_id"
+        ],
+        [
+          "idx_lab",
+          2,
+          "created_at"
+        ],
+        [
+          "idx_lab",
+          3,
+          "direction"
+        ],
+        [
+          "idx_lab",
+          4,
+          "amount"
+        ]
+      ],
+      "table_mb": 22.56,
+      "index_mb": 15.55,
+      "normal": {
+        "median_ms": 0.0296,
+        "min_ms": 0.0284,
+        "max_ms": 0.0523,
+        "rows_examined": 36,
+        "innodb_rows_read": 37,
+        "page_requests_by_limit": {
+          "50": 10,
+          "500": 10
+        },
+        "rows_returned": 36,
+        "explain_type": "ref",
+        "explain_key": "idx_lab",
+        "explain_extra": "Backward index scan; Using index",
+        "explain_analyze": "-> Limit: 50 row(s)  (cost=4.72 rows=36) (actual time=0.00512..0.0105 rows=36 loops=1)\n    -> Covering index lookup on tx_lab using idx_lab (account_id=3489) (reverse)  (cost=4.72 rows=36) (actual time=0.00475..0.00904 rows=36 loops=1)\n",
+        "samples_ms": [
+          0.030292,
+          0.029625,
+          0.0355,
+          0.037958,
+          0.029666,
+          0.029084,
+          0.029333,
+          0.028875,
+          0.038042,
+          0.029958,
+          0.030375,
+          0.028709,
+          0.028459,
+          0.0285,
+          0.029167,
+          0.028667,
+          0.028375,
+          0.029667,
+          0.037375,
+          0.028709,
+          0.02875,
+          0.028666,
+          0.052333,
+          0.040541,
+          0.038375,
+          0.038834,
+          0.029917,
+          0.02875,
+          0.037667,
+          0.029208
+        ]
+      },
+      "hot": {
+        "median_ms": 0.2127,
+        "min_ms": 0.2001,
+        "max_ms": 0.4021,
+        "rows_examined": 50,
+        "innodb_rows_read": 50,
+        "page_requests_by_limit": {
+          "50": 27,
+          "500": 27
+        },
+        "rows_returned": 50,
+        "explain_type": "ref",
+        "explain_key": "idx_lab",
+        "explain_extra": "Backward index scan; Using index",
+        "explain_analyze": "-> Limit: 50 row(s)  (cost=2024 rows=50) (actual time=0.171..0.175 rows=50 loops=1)\n    -> Covering index lookup on tx_lab using idx_lab (account_id=1) (reverse)  (cost=2024 rows=19566) (actual time=0.171..0.172 rows=50 loops=1)\n",
+        "samples_ms": [
+          0.203958,
+          0.214958,
+          0.201625,
+          0.202041,
+          0.200166,
+          0.201208,
+          0.240084,
+          0.226292,
+          0.212375,
+          0.234292,
+          0.217875,
+          0.229291,
+          0.222208,
+          0.212959,
+          0.206834,
+          0.203708,
+          0.200125,
+          0.212417,
+          0.204833,
+          0.227666,
+          0.214334,
+          0.402125,
+          0.22925,
+          0.215292,
+          0.213834,
+          0.22475,
+          0.21125,
+          0.207,
+          0.203167,
+          0.203083
+        ]
+      },
+      "insert_median_ms": 119.1
+    }
+  }
+}

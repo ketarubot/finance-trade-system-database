@@ -1,0 +1,101 @@
+{
+  "no_index": {
+    "updated_rows": 6,
+    "locks": [
+      {
+        "index_name": "(table)",
+        "lock_type": "TABLE",
+        "lock_mode": "IX",
+        "n": 1
+      },
+      {
+        "index_name": "PRIMARY",
+        "lock_type": "RECORD",
+        "lock_mode": "X",
+        "n": 10028
+      }
+    ],
+    "row_locks": 10028,
+    "other_session": {
+      "target": {
+        "transfer_id": 10000,
+        "sender_account_id": 7293
+      },
+      "result": "ERROR 1205",
+      "ms": 2012.9
+    },
+    "explain": [
+      {
+        "id": 1,
+        "select_type": "UPDATE",
+        "table": "lock_lab",
+        "partitions": null,
+        "type": "index",
+        "possible_keys": null,
+        "key": "PRIMARY",
+        "key_len": "8",
+        "ref": null,
+        "rows": 9760,
+        "filtered": 100.0,
+        "Extra": "Using where"
+      }
+    ]
+  },
+  "index": {
+    "updated_rows": 6,
+    "locks": [
+      {
+        "index_name": "(table)",
+        "lock_type": "TABLE",
+        "lock_mode": "IX",
+        "n": 1
+      },
+      {
+        "index_name": "idx_sender",
+        "lock_type": "RECORD",
+        "lock_mode": "X",
+        "n": 6
+      },
+      {
+        "index_name": "idx_sender",
+        "lock_type": "RECORD",
+        "lock_mode": "X,GAP",
+        "n": 1
+      },
+      {
+        "index_name": "PRIMARY",
+        "lock_type": "RECORD",
+        "lock_mode": "X,REC_NOT_GAP",
+        "n": 6
+      }
+    ],
+    "row_locks": 13,
+    "other_session": {
+      "target": {
+        "transfer_id": 10000,
+        "sender_account_id": 7293
+      },
+      "result": "성공",
+      "ms": 0.7
+    },
+    "explain": [
+      {
+        "id": 1,
+        "select_type": "UPDATE",
+        "table": "lock_lab",
+        "partitions": null,
+        "type": "range",
+        "possible_keys": "idx_sender",
+        "key": "idx_sender",
+        "key_len": "4",
+        "ref": "const",
+        "rows": 6,
+        "filtered": 100.0,
+        "Extra": "Using where"
+      }
+    ]
+  },
+  "sql": "UPDATE lock_lab SET status='HOLD' WHERE sender_account_id = %s",
+  "target": 4824,
+  "table_rows": 10000
+}
