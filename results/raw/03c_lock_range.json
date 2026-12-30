@@ -22,7 +22,7 @@
         "sender_account_id": 7293
       },
       "result": "ERROR 1205",
-      "ms": 2012.9
+      "ms": 2005.0
     },
     "explain": [
       {
@@ -76,7 +76,7 @@
         "sender_account_id": 7293
       },
       "result": "성공",
-      "ms": 0.7
+      "ms": 0.8
     },
     "explain": [
       {

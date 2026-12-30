@@ -1,0 +1,148 @@
+{
+  "good": 500,
+  "later": 100,
+  "accident": "UPDATE accounts SET balance = 1000000",
+  "trials": [
+    {
+      "accident_rows": 10000,
+      "accident_gtid": "284851ee-0468-11f2-89cb-861bd5f18a23:501",
+      "damaged": {
+        "negative_balance": 0,
+        "total_diff": -43980000000,
+        "broken_transfers": 0,
+        "orphan_entries": 0,
+        "balance_mismatch": 10000
+      },
+      "dump_ms": 474,
+      "restore_ms": 3314,
+      "replay_ms": 311.1,
+      "backup_only": {
+        "found": 0,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 0,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 0
+        }
+      },
+      "recovered": {
+        "good": 500,
+        "later": 0,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 0,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 0
+        }
+      },
+      "reprocessed": {
+        "sent": 600,
+        "applied": 100,
+        "found": 600,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 0,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 0
+        }
+      }
+    },
+    {
+      "accident_rows": 10000,
+      "accident_gtid": "284851ee-0468-11f2-89cb-861bd5f18a23:501",
+      "damaged": {
+        "negative_balance": 0,
+        "total_diff": -43980000000,
+        "broken_transfers": 0,
+        "orphan_entries": 0,
+        "balance_mismatch": 10000
+      },
+      "dump_ms": 411,
+      "restore_ms": 3271,
+      "replay_ms": 327.4,
+      "backup_only": {
+        "found": 0,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 0,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 0
+        }
+      },
+      "recovered": {
+        "good": 500,
+        "later": 0,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 0,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 0
+        }
+      },
+      "reprocessed": {
+        "sent": 600,
+        "applied": 100,
+        "found": 600,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 0,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 0
+        }
+      }
+    },
+    {
+      "accident_rows": 10000,
+      "accident_gtid": "284851ee-0468-11f2-89cb-861bd5f18a23:501",
+      "damaged": {
+        "negative_balance": 0,
+        "total_diff": -43980000000,
+        "broken_transfers": 0,
+        "orphan_entries": 0,
+        "balance_mismatch": 10000
+      },
+      "dump_ms": 402,
+      "restore_ms": 3211,
+      "replay_ms": 311.1,
+      "backup_only": {
+        "found": 0,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 0,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 0
+        }
+      },
+      "recovered": {
+        "good": 500,
+        "later": 0,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 0,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 0
+        }
+      },
+      "reprocessed": {
+        "sent": 600,
+        "applied": 100,
+        "found": 600,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 0,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 0
+        }
+      }
+    }
+  ]
+}

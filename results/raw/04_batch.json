@@ -11,7 +11,7 @@
         "skipped": 0,
         "applied": 900
       },
-      "resume_ms": 236.4,
+      "resume_ms": 224.9,
       "targets": 2000,
       "missing": 100,
       "duplicated": 0,
@@ -32,7 +32,7 @@
         "skipped": 0,
         "applied": 1000
       },
-      "resume_ms": 240.2,
+      "resume_ms": 222.8,
       "targets": 2000,
       "missing": 0,
       "duplicated": 100,
@@ -53,7 +53,7 @@
         "skipped": 100,
         "applied": 900
       },
-      "resume_ms": 240.0,
+      "resume_ms": 230.2,
       "targets": 2000,
       "missing": 0,
       "duplicated": 0,
@@ -74,7 +74,7 @@
         "skipped": 0,
         "applied": 1000
       },
-      "resume_ms": 311.6,
+      "resume_ms": 236.7,
       "targets": 2000,
       "missing": 0,
       "duplicated": 0,
@@ -98,7 +98,7 @@
         "skipped": 0,
         "applied": 1000
       },
-      "resume_ms": 315.0,
+      "resume_ms": 230.4,
       "targets": 2000,
       "missing": 0,
       "duplicated": 0,
@@ -120,7 +120,7 @@
         "skipped": 0,
         "applied": 1500
       },
-      "resume_ms": 359.5,
+      "resume_ms": 345.4,
       "targets": 2000,
       "missing": 0,
       "duplicated": 0,
@@ -142,7 +142,7 @@
         "skipped": 0,
         "applied": 1200
       },
-      "resume_ms": 302.7,
+      "resume_ms": 289.8,
       "targets": 2000,
       "missing": 0,
       "duplicated": 0,
@@ -164,7 +164,7 @@
         "skipped": 0,
         "applied": 300
       },
-      "resume_ms": 100.5,
+      "resume_ms": 102.1,
       "targets": 2000,
       "missing": 0,
       "duplicated": 0,
@@ -186,7 +186,7 @@
         "skipped": 0,
         "applied": 1200
       },
-      "resume_ms": 273.5,
+      "resume_ms": 286.9,
       "targets": 2000,
       "missing": 0,
       "duplicated": 0,
@@ -203,18 +203,18 @@
   "recovery": {
     "kill_item": 1850,
     "resume_ms": [
-      102.8,
-      63.4,
-      76.4,
-      73.7,
-      75.8
+      81.1,
+      79.5,
+      79.3,
+      73.4,
+      62.7
     ],
     "full_restart_ms": [
-      296.4,
-      274.1,
-      253.0,
-      302.8,
-      283.2
+      245.1,
+      255.2,
+      251.1,
+      224.5,
+      244.1
     ]
   },
   "duplicate_request": {

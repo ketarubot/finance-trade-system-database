@@ -1,0 +1,248 @@
+{
+  "config": {
+    "rounds": 3,
+    "clients": 8,
+    "interval_s": 0.5,
+    "fails": 3,
+    "normal_s": 2.0,
+    "cut_s": 1.0
+  },
+  "trials": {
+    "async_healthy": [
+      {
+        "acked_before_kill": 4347,
+        "lost": 0,
+        "duplicated": 0,
+        "acked_after_failover": 1282,
+        "retried_already_saved": 0,
+        "tps_normal": 2044.0,
+        "acked_during_cut": null,
+        "downtime_s": 4.15,
+        "detect_s": 3.37,
+        "promote_s": 0.022,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 0,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 0
+        }
+      },
+      {
+        "acked_before_kill": 4234,
+        "lost": 0,
+        "duplicated": 0,
+        "acked_after_failover": 2887,
+        "retried_already_saved": 0,
+        "tps_normal": 2028.9,
+        "acked_during_cut": null,
+        "downtime_s": 4.13,
+        "detect_s": 3.4,
+        "promote_s": 0.024,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 0,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 0
+        }
+      },
+      {
+        "acked_before_kill": 3975,
+        "lost": 0,
+        "duplicated": 0,
+        "acked_after_failover": 2626,
+        "retried_already_saved": 0,
+        "tps_normal": 1894.3,
+        "acked_during_cut": null,
+        "downtime_s": 4.14,
+        "detect_s": 3.4,
+        "promote_s": 0.024,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 0,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 0
+        }
+      }
+    ],
+    "async_cut": [
+      {
+        "acked_before_kill": 6556,
+        "lost": 2403,
+        "duplicated": 0,
+        "acked_after_failover": 1078,
+        "retried_already_saved": 0,
+        "tps_normal": 2072.2,
+        "acked_during_cut": 2150,
+        "downtime_s": 4.14,
+        "detect_s": 3.39,
+        "promote_s": 0.032,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 0,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 0
+        }
+      },
+      {
+        "acked_before_kill": 6479,
+        "lost": 2646,
+        "duplicated": 0,
+        "acked_after_failover": 2813,
+        "retried_already_saved": 0,
+        "tps_normal": 1915.2,
+        "acked_during_cut": 2363,
+        "downtime_s": 4.14,
+        "detect_s": 3.35,
+        "promote_s": 0.023,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 0,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 0
+        }
+      },
+      {
+        "acked_before_kill": 7496,
+        "lost": 2865,
+        "duplicated": 0,
+        "acked_after_failover": 2386,
+        "retried_already_saved": 0,
+        "tps_normal": 2312.0,
+        "acked_during_cut": 2607,
+        "downtime_s": 4.16,
+        "detect_s": 3.38,
+        "promote_s": 0.011,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 0,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 0
+        }
+      }
+    ],
+    "semisync_healthy": [
+      {
+        "acked_before_kill": 3958,
+        "lost": 0,
+        "duplicated": 0,
+        "acked_after_failover": 2792,
+        "retried_already_saved": 0,
+        "tps_normal": 1891.6,
+        "acked_during_cut": null,
+        "downtime_s": 4.15,
+        "detect_s": 3.37,
+        "promote_s": 0.023,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 0,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 0
+        }
+      },
+      {
+        "acked_before_kill": 4105,
+        "lost": 0,
+        "duplicated": 0,
+        "acked_after_failover": 2786,
+        "retried_already_saved": 0,
+        "tps_normal": 1964.2,
+        "acked_during_cut": null,
+        "downtime_s": 4.15,
+        "detect_s": 3.4,
+        "promote_s": 0.014,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 0,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 0
+        }
+      },
+      {
+        "acked_before_kill": 4194,
+        "lost": 0,
+        "duplicated": 0,
+        "acked_after_failover": 2886,
+        "retried_already_saved": 0,
+        "tps_normal": 2007.9,
+        "acked_during_cut": null,
+        "downtime_s": 4.13,
+        "detect_s": 3.38,
+        "promote_s": 0.011,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 0,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 0
+        }
+      }
+    ],
+    "semisync_cut": [
+      {
+        "acked_before_kill": 3917,
+        "lost": 0,
+        "duplicated": 0,
+        "acked_after_failover": 2787,
+        "retried_already_saved": 0,
+        "tps_normal": 1955.7,
+        "acked_during_cut": 0,
+        "downtime_s": 4.15,
+        "detect_s": 3.35,
+        "promote_s": 0.022,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 0,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 0
+        }
+      },
+      {
+        "acked_before_kill": 4006,
+        "lost": 0,
+        "duplicated": 0,
+        "acked_after_failover": 2696,
+        "retried_already_saved": 0,
+        "tps_normal": 2000.1,
+        "acked_during_cut": 0,
+        "downtime_s": 4.15,
+        "detect_s": 3.32,
+        "promote_s": 0.023,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 0,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 0
+        }
+      },
+      {
+        "acked_before_kill": 4260,
+        "lost": 0,
+        "duplicated": 0,
+        "acked_after_failover": 2812,
+        "retried_already_saved": 0,
+        "tps_normal": 2126.7,
+        "acked_during_cut": 0,
+        "downtime_s": 4.13,
+        "detect_s": 3.33,
+        "promote_s": 0.021,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 0,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 0
+        }
+      }
+    ]
+  }
+}

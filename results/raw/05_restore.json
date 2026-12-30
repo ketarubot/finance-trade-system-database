@@ -1,6 +1,6 @@
 {
-  "dump_ms": 591,
-  "restore_ms": 4397,
+  "dump_ms": 503,
+  "restore_ms": 3685,
   "file_mb": 39.9,
   "identical": true,
   "databases": {

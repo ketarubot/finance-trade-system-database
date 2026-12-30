@@ -1,0 +1,7 @@
+# 데이터가 메모리에 다 들어가지 않는 조건. 준비할 때는 256M, 측정할 때는 8M로 줄인다
+[mysqld]
+innodb_buffer_pool_chunk_size = 1M
+innodb_buffer_pool_instances = 1
+innodb_buffer_pool_size = 256M
+innodb_redo_log_capacity = 128M
+skip-log-bin

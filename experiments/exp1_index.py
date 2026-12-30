@@ -1,4 +1,5 @@
 """실험 1. 인덱스 상태별 조회 성능, 저장 공간, INSERT 비용."""
+import sys
 from .common import *
 
 STATES = {
@@ -10,6 +11,7 @@ STATES = {
 QUERY = ("SELECT entry_id, direction, amount, created_at FROM tx_lab "
          "WHERE account_id = %s ORDER BY created_at DESC LIMIT 50")
 WARMUP, RUNS, INSERT_ROUNDS, NEW_ROWS = 5, 30, 5, 20_000
+SPREAD, SMALL_MB = 100, 8   # 돌아가며 조회할 일반 계좌 수, 메모리가 부족한 조건의 버퍼 풀 크기
 
 
 def build(conn, state):
@@ -50,8 +52,51 @@ def measure_query(conn, mon, account):
             "explain_extra": explain["Extra"], "explain_analyze": analyze, "samples_ms": server}
 
 
+def measure_disk(conn, mon, accounts):
+    """계좌마다 한 번씩 조회하면서 시간과 디스크에서 읽은 페이지 수를 잰다."""
+    tid = one(conn, "SELECT THREAD_ID FROM performance_schema.threads WHERE PROCESSLIST_ID = CONNECTION_ID()")
+    times, pages = [], []
+    for i, a in enumerate(accounts[:WARMUP] + accounts):
+        before = status(mon, "Innodb_pages_read"); q(conn, QUERY, (a,)); read = status(mon, "Innodb_pages_read") - before
+        ms = one(mon, "SELECT TIMER_WAIT/1e9 FROM performance_schema.events_statements_history WHERE THREAD_ID=%s ORDER BY EVENT_ID DESC LIMIT 1", (tid,))
+        if i >= WARMUP:
+            times.append(float(ms)); pages.append(read)
+    return {"median_ms": round(med(times), 4), "p95_ms": round(pct(times, .95), 4), "disk_pages": med(pages), "samples_ms": times, "samples_pages": pages}
+
+
+def disk_accounts(conn):
+    """집중 계좌 1개를 반복 조회하는 경우와 일반 계좌 여러 개를 돌아가며 조회하는 경우."""
+    normal = [r["account_id"] for r in q(conn, "SELECT account_id FROM accounts WHERE account_id>4 ORDER BY CRC32(account_id) LIMIT %s", (SPREAD,))]
+    return {"hot": [1] * RUNS, "normal": normal}
+
+
+def resize(conn, mb):
+    ex(conn, f"SET GLOBAL innodb_buffer_pool_size = {mb * 2**20}")
+    for _ in range(300):
+        time.sleep(.2)   # 크기는 백그라운드에서 바뀐다
+        s = q(conn, "SHOW GLOBAL STATUS LIKE 'Innodb_buffer_pool_resize_status'")[0]["Value"]
+        if s.startswith(("Completed", "Size did not change")) and abs(one(conn, "SELECT @@innodb_buffer_pool_size") / 2**20 - mb) <= 2: break
+    else:
+        raise RuntimeError(s)
+    return status(conn, "Innodb_buffer_pool_pages_total")
+
+
+def small():
+    """데이터가 메모리에 다 들어가지 않는 서버에서 같은 조회를 측정한다."""
+    conn = connect(db=None); run_file(conn, "01_schema.sql"); run_file(conn, "02_seed.sql"); conn.close()
+    conn, mon = connect(), connect(); acc = disk_accounts(conn)
+    out = {"buffer_pool_mb": SMALL_MB, "spread": SPREAD, "states": {}}
+    for state in STATES:
+        resize(conn, 256); build(conn, state); out["pool_pages"] = resize(conn, SMALL_MB)
+        o = out["states"][state] = {k: measure_disk(conn, mon, a) for k, a in acc.items()}
+        print(f"  {state:10}", {k: (v["median_ms"], v["disk_pages"]) for k, v in o.items()})
+    save("01b_small_memory", out)
+
+
 def main():
-    conn, mon = connect(), connect()
+    if sys.argv[1:] == ["small"]:
+        return small()
+    conn, mon = connect(), connect(); disk_acc = disk_accounts(conn)
     # 일반 계좌는 거래 건수가 중앙값인 계좌, 집중 계좌는 1번
     counts = q(conn, "SELECT account_id, COUNT(*) n FROM account_transactions WHERE account_id>4 GROUP BY account_id ORDER BY n, account_id")
     normal = counts[len(counts) // 2]
@@ -75,6 +120,7 @@ def main():
                 o["index_mb"] = round(sizes.get("idx_lab", 0) / 2**20, 2)
                 for kind, acc in accounts.items():
                     o[kind] = measure_query(conn, mon, acc)
+                o["disk"] = {k: measure_disk(conn, mon, a) for k, a in disk_acc.items()}
             with Timer() as t:
                 n = ex(conn, "INSERT INTO tx_lab (transfer_id, account_id, direction, amount, created_at) "
                              "SELECT transfer_id, account_id, direction, amount, created_at FROM tx_new ORDER BY entry_id")

@@ -1,43 +1,19 @@
- Image bank-lab-runner Building 
- Image bank-lab-runner Built 
- Network bank-lab_default Creating 
- Network bank-lab_default Creating 
- Volume bank-lab_mysql-data Creating 
- Volume bank-lab_mysql-data Creating 
- Volume bank-lab_mysql-data Created 
- Volume bank-lab_mysql-data Created 
- Network bank-lab_default Created 
- Network bank-lab_default Created 
- Container bank-lab-mysql Creating 
- Container bank-lab-mysql Created 
- Container bank-lab-mysql Starting 
- Container bank-lab-mysql Started 
- Container bank-lab-mysql Waiting 
- Container bank-lab-mysql Healthy 
 [준비] 스키마와 데이터
- Container bank-lab-mysql Running 
- Container bank-lab-mysql Waiting 
- Container bank-lab-mysql Healthy 
- Container bank-lab-runner-run-152e3cf4fb28 Creating 
- Container bank-lab-runner-run-152e3cf4fb28 Created 
   저장: results/raw/00_environment.json
 [실험 1] 조회 최적화
- Container bank-lab-mysql Running 
- Container bank-lab-mysql Waiting 
- Container bank-lab-mysql Healthy 
- Container bank-lab-runner-run-1aa6404af636 Creating 
- Container bank-lab-runner-run-1aa6404af636 Created 
-  none       hot=30.842ms/400050/400000 normal=31.5103ms/400036/400000 idx=0.0MB insert=40.9ms
-  single     hot=6.4862ms/10050/10000 normal=0.0477ms/72/36 idx=8.52MB insert=94.1ms
-  composite  hot=0.9698ms/50/50 normal=0.0718ms/36/37 idx=11.55MB insert=102.1ms
-  covering   hot=0.2127ms/50/50 normal=0.0296ms/36/37 idx=15.55MB insert=119.1ms
+  none       hot=30.384ms/400050/400000 normal=31.7314ms/400036/400000 idx=0.0MB insert=39.2ms
+  single     hot=6.0056ms/10050/10000 normal=0.0445ms/72/36 idx=8.52MB insert=81.1ms
+  composite  hot=0.95ms/50/50 normal=0.0645ms/36/37 idx=11.55MB insert=101.0ms
+  covering   hot=0.1993ms/50/50 normal=0.0272ms/36/37 idx=15.55MB insert=120.0ms
   저장: results/raw/01_index.json
+[실험 1] 메모리가 부족한 조건
+  none       {'hot': (37.392, 1452.0), 'normal': (38.0921, 1452.0)}
+  single     {'hot': (15.4919, 1470.0), 'normal': (0.9019, 24.0)}
+  composite  {'hot': (1.0599, 0.0), 'normal': (1.7968, 48.0)}
+  covering   {'hot': (0.286, 0.0), 'normal': (0.0755, 1.0)}
+  저장: results/raw/01b_small_memory.json
+Going to remove bank-lab-mysql-small-1
 [실험 2] 이체 정합성
- Container bank-lab-mysql Running 
- Container bank-lab-mysql Waiting 
- Container bank-lab-mysql Healthy 
- Container bank-lab-runner-run-c5c1629781a5 Creating 
- Container bank-lab-runner-run-c5c1629781a5 Created 
   normal       none           ok=True  A=70000 B=130000 err=None {'negative_balance': 0, 'total_diff': 0, 'broken_transfers': 0, 'orphan_entries': 0, 'balance_mismatch': 0}
   normal       commit_anyway  ok=True  A=70000 B=130000 err=None {'negative_balance': 0, 'total_diff': 0, 'broken_transfers': 0, 'orphan_entries': 0, 'balance_mismatch': 0}
   normal       rollback       ok=True  A=70000 B=130000 err=None {'negative_balance': 0, 'total_diff': 0, 'broken_transfers': 0, 'orphan_entries': 0, 'balance_mismatch': 0}
@@ -58,69 +34,72 @@
   rollback {'reported_success': 800, 'reported_failure': 200, 'reasons': {'처리 중단': 50, '잔액 부족': 50, '수취 계좌 없음': 50, 'ERROR 3819': 50}, 'saved_transfers': 800, 'failures_logged': 200, 'check': {'negative_balance': 0, 'total_diff': 0, 'broken_transfers': 0, 'orphan_entries': 0, 'balance_mismatch': 0}}
   저장: results/raw/02_transaction.json
 [실험 3] 동시성
- Container bank-lab-mysql Running 
- Container bank-lab-mysql Waiting 
- Container bank-lab-mysql Healthy 
- Container bank-lab-runner-run-c10656af96c1 Creating 
- Container bank-lab-runner-run-c10656af96c1 Created 
-  2세션 no_tx {'sessions': [{'success': True, 'max_statement_ms': 3.4}, {'success': True, 'max_statement_ms': 3.5}], 'final_balance': 30000, 'paid_out': 140000, 'check': {'negative_balance': 0, 'total_diff': 70000, 'broken_transfers': 0, 'orphan_entries': 0, 'balance_mismatch': 1}}
-  2세션 tx_plain {'sessions': [{'success': True, 'max_statement_ms': 3.0}, {'success': True, 'max_statement_ms': 0.7}], 'final_balance': 30000, 'paid_out': 140000, 'check': {'negative_balance': 0, 'total_diff': 70000, 'broken_transfers': 0, 'orphan_entries': 0, 'balance_mismatch': 1}}
-  2세션 for_update {'sessions': [{'success': True, 'max_statement_ms': 1.2}, {'success': False, 'max_statement_ms': 207.0}], 'final_balance': 30000, 'paid_out': 70000, 'check': {'negative_balance': 0, 'total_diff': 0, 'broken_transfers': 0, 'orphan_entries': 0, 'balance_mismatch': 0}}
-  2세션 conditional {'sessions': [{'success': False, 'max_statement_ms': 2.5}, {'success': True, 'max_statement_ms': 0.4}], 'final_balance': 30000, 'paid_out': 70000, 'check': {'negative_balance': 0, 'total_diff': 0, 'broken_transfers': 0, 'orphan_entries': 0, 'balance_mismatch': 0}}
-  부하  no_tx [(800, 1737.1, 690000, 12.05), (800, 1387.1, 684000, 16.03), (800, 1567.6, 692000, 13.54), (800, 1118.3, 687000, 22.33), (800, 1501.2, 688000, 13.84)]
-  부하  tx_plain [(800, 1252.0, 750000, 16.83), (800, 1089.2, 750000, 22.01), (800, 1204.3, 750000, 16.81), (800, 1255.4, 750000, 15.68), (800, 1287.4, 750000, 15.9)]
-  부하  for_update [(500, 669.6, 0, 40.69), (500, 996.2, 0, 17.39), (500, 975.2, 0, 20.4), (500, 1075.7, 0, 14.89), (500, 458.6, 0, 54.94)]
-  부하  conditional [(500, 1146.6, 0, 16.23), (500, 952.7, 0, 21.62), (500, 1188.0, 0, 15.24), (500, 1251.7, 0, 13.48), (500, 1268.2, 0, 14.83)]
+  2세션 no_tx {'sessions': [{'success': True, 'max_statement_ms': 1.2}, {'success': True, 'max_statement_ms': 1.4}], 'final_balance': 30000, 'paid_out': 140000, 'check': {'negative_balance': 0, 'total_diff': 70000, 'broken_transfers': 0, 'orphan_entries': 0, 'balance_mismatch': 1}}
+  2세션 tx_plain {'sessions': [{'success': True, 'max_statement_ms': 1.1}, {'success': True, 'max_statement_ms': 7.6}], 'final_balance': 30000, 'paid_out': 140000, 'check': {'negative_balance': 0, 'total_diff': 70000, 'broken_transfers': 0, 'orphan_entries': 0, 'balance_mismatch': 1}}
+  2세션 for_update {'sessions': [{'success': True, 'max_statement_ms': 0.7}, {'success': False, 'max_statement_ms': 214.2}], 'final_balance': 30000, 'paid_out': 70000, 'check': {'negative_balance': 0, 'total_diff': 0, 'broken_transfers': 0, 'orphan_entries': 0, 'balance_mismatch': 0}}
+  2세션 conditional {'sessions': [{'success': True, 'max_statement_ms': 0.8}, {'success': False, 'max_statement_ms': 5.4}], 'final_balance': 30000, 'paid_out': 70000, 'check': {'negative_balance': 0, 'total_diff': 0, 'broken_transfers': 0, 'orphan_entries': 0, 'balance_mismatch': 0}}
+  부하  no_tx [(800, 1525.5, 685000, 14.46), (800, 1545.0, 690000, 13.53), (800, 1502.9, 684000, 14.47), (800, 1565.9, 685000, 13.28), (800, 1549.1, 690000, 13.52), (800, 1598.5, 683000, 12.89), (800, 1553.2, 689000, 13.62), (800, 1495.4, 689000, 15.85), (800, 1523.5, 690000, 16.26), (800, 1612.5, 689000, 12.48), (800, 1548.7, 689000, 13.17), (800, 1504.9, 686000, 14.35)]
+  부하  tx_plain [(800, 1340.0, 750000, 14.42), (800, 1306.0, 750000, 14.59), (800, 1303.2, 750000, 15.25), (800, 1355.5, 750000, 12.92), (800, 1144.1, 750000, 20.58), (800, 1297.8, 750000, 15.2), (800, 1247.4, 750000, 17.17), (800, 1267.3, 750000, 17.08), (800, 1227.0, 750000, 17.62), (800, 1295.2, 750000, 16.03), (800, 1349.9, 750000, 13.1), (800, 1326.8, 750000, 14.54)]
+  부하  for_update [(500, 1009.5, 0, 16.29), (500, 1095.3, 0, 14.26), (500, 1066.2, 0, 14.65), (500, 1063.8, 0, 14.53), (500, 1069.7, 0, 14.41), (500, 1048.4, 0, 15.18), (500, 1092.6, 0, 14.89), (500, 976.4, 0, 17.16), (500, 1022.4, 0, 17.36), (500, 1088.5, 0, 13.9), (500, 1069.4, 0, 15.01), (500, 1060.6, 0, 13.66)]
+  부하  conditional [(500, 1344.6, 0, 12.16), (500, 1332.4, 0, 12.23), (500, 1283.2, 0, 13.96), (500, 1330.7, 0, 12.17), (500, 1028.9, 0, 22.18), (500, 1329.8, 0, 12.19), (500, 1174.5, 0, 17.39), (500, 1273.3, 0, 14.48), (500, 1329.5, 0, 12.22), (500, 1279.9, 0, 13.53), (500, 1312.8, 0, 12.17), (500, 1358.0, 0, 11.98)]
+  비율 {'conditional_vs_for_update': {'ratio': 1.239248644539006, 'low': 1.189682426231435, 'high': 1.2903894955523154, 'rounds': 12}}
   저장: results/raw/03a_withdraw.json
   2세션 unordered ['ERROR 1213: Deadlock found when trying to get lock; try restarting transaction', 'COMMIT']
   2세션 ordered ['COMMIT', 'COMMIT']
-  부하  unordered [(763, 37, 1723.8, 15.76, 5287, 0), (759, 41, 1705.9, 15.47, 5393, 0), (771, 29, 1557.1, 17.64, 6029, 0), (767, 33, 1796.7, 14.06, 5173, 0), (760, 40, 1542.9, 16.6, 6044, 0)]
-  부하  unordered_retry [(800, 44, 1547.9, 20.33, 6198, 0), (800, 46, 1507.5, 21.07, 6365, 0), (800, 51, 1472.0, 21.25, 6468, 0), (800, 40, 1545.0, 17.94, 6200, 0), (800, 34, 1503.7, 18.95, 6476, 0)]
-  부하  insert_first [(251, 549, 727.5, 11.08, 2273, 0), (255, 545, 749.6, 10.83, 2268, 0), (258, 542, 820.2, 10.11, 1897, 0), (256, 544, 741.4, 11.13, 2293, 0), (244, 556, 527.6, 15.43, 3524, 0)]
-  부하  ordered [(800, 0, 1661.4, 18.69, 5552, 0), (800, 0, 1677.2, 18.6, 5556, 0), (800, 0, 1322.9, 26.55, 7138, 0), (800, 0, 1681.1, 18.72, 5459, 0), (800, 0, 1537.3, 21.51, 6161, 0)]
-  부하  ordered_work_inside [(800, 0, 226.9, 137.91, 43112, 0), (800, 0, 221.2, 131.98, 44405, 0), (800, 0, 219.6, 148.64, 45063, 0), (800, 0, 218.7, 146.74, 44339, 0), (800, 0, 214.3, 140.79, 44871, 0)]
-  부하  ordered_work_outside [(800, 0, 1327.3, 14.08, 355, 0), (800, 0, 658.0, 50.19, 7617, 0), (800, 0, 1361.1, 13.44, 247, 0), (800, 0, 1359.7, 13.11, 270, 0), (800, 0, 1337.4, 13.44, 296, 0)]
+  부하  unordered [(757, 43, 1684.3, 16.15, 5355, 0), (763, 37, 1841.6, 14.17, 4894, 0), (754, 46, 1469.8, 17.38, 6201, 0), (757, 43, 1647.4, 16.18, 5476, 0), (762, 38, 1459.5, 19.28, 6200, 0), (773, 27, 1477.5, 18.4, 6258, 0), (762, 38, 1850.8, 13.63, 4952, 0), (751, 49, 1456.2, 17.44, 6149, 0), (767, 33, 1906.0, 13.98, 4786, 0), (768, 32, 1844.5, 14.14, 5070, 0), (771, 29, 1713.7, 15.38, 5447, 0), (746, 54, 1576.0, 16.13, 5742, 0)]
+  부하  unordered_retry [(800, 44, 1551.0, 19.67, 6137, 0), (800, 56, 1550.8, 19.91, 5986, 0), (800, 43, 1487.9, 20.18, 6440, 0), (800, 41, 1545.8, 18.24, 6174, 0), (800, 48, 1528.3, 19.78, 6211, 0), (800, 30, 1551.1, 19.38, 6221, 0), (800, 39, 1758.8, 15.84, 5567, 0), (800, 43, 1560.6, 18.84, 6123, 0), (800, 34, 1844.0, 15.08, 5199, 0), (800, 52, 1809.3, 15.89, 5346, 0), (800, 35, 1589.0, 18.74, 6027, 0), (800, 35, 1609.4, 18.3, 5989, 0)]
+  부하  insert_first [(258, 542, 746.9, 10.92, 2190, 0), (261, 539, 752.4, 10.76, 2184, 0), (261, 539, 905.5, 8.75, 1598, 0), (262, 538, 775.4, 10.82, 2137, 0), (258, 542, 732.2, 11.29, 2261, 0), (254, 546, 730.2, 10.95, 2199, 0), (256, 544, 878.8, 8.85, 1573, 0), (251, 549, 736.5, 10.54, 2128, 0), (253, 547, 705.2, 11.78, 2289, 0), (250, 550, 760.8, 10.44, 2010, 0), (249, 551, 754.6, 10.35, 2118, 0), (252, 548, 745.9, 10.81, 2151, 0)]
+  부하  ordered [(800, 0, 1222.3, 31.13, 7835, 0), (800, 0, 1567.2, 20.63, 5911, 0), (800, 0, 1553.1, 19.65, 6013, 0), (800, 0, 1588.9, 19.85, 5834, 0), (800, 0, 1643.6, 19.45, 5623, 0), (800, 0, 1658.7, 18.85, 5690, 0), (800, 0, 1477.9, 19.71, 6209, 0), (800, 0, 1550.2, 19.56, 5862, 0), (800, 0, 1549.8, 20.73, 5841, 0), (800, 0, 2048.4, 13.65, 4552, 0), (800, 0, 1749.2, 19.31, 5266, 0), (800, 0, 1721.2, 19.53, 5459, 0)]
+  부하  ordered_work_inside [(800, 0, 217.0, 143.35, 46098, 0), (800, 0, 215.8, 155.53, 45964, 0), (800, 0, 211.9, 141.57, 46625, 0), (800, 0, 219.1, 145.68, 43218, 0), (800, 0, 215.3, 144.47, 45155, 0), (800, 0, 210.2, 164.22, 45675, 0), (800, 0, 202.5, 155.95, 47643, 0), (800, 0, 206.8, 149.86, 46577, 0), (800, 0, 201.0, 157.16, 48780, 0), (800, 0, 222.4, 142.13, 43824, 0), (800, 0, 219.3, 134.49, 44007, 0), (800, 0, 218.7, 140.82, 44406, 0)]
+  부하  ordered_work_outside [(800, 0, 1305.5, 16.5, 458, 0), (800, 0, 1324.1, 16.09, 456, 0), (800, 0, 1350.2, 13.32, 296, 0), (800, 0, 1384.6, 12.4, 178, 0), (800, 0, 1348.1, 13.4, 294, 0), (800, 0, 1335.7, 13.55, 320, 0), (800, 0, 1320.6, 14.39, 367, 0), (800, 0, 1298.4, 15.63, 445, 0), (800, 0, 1371.6, 12.58, 222, 0), (800, 0, 1374.5, 12.98, 248, 0), (800, 0, 1379.0, 12.64, 208, 0), (800, 0, 1342.0, 13.31, 316, 0)]
+  비율 {'ordered_vs_unordered': {'ratio': 1.038694894282557, 'low': 0.83205780274099, 'high': 1.1013384214009823, 'rounds': 12}, 'outside_vs_inside': {'ratio': 6.283359837570043, 'low': 6.158282735951158, 'high': 6.363148941501139, 'rounds': 12}}
   저장: results/raw/03b_deadlock.json
-  no_index {'updated_rows': 6, 'locks': [{'index_name': '(table)', 'lock_type': 'TABLE', 'lock_mode': 'IX', 'n': 1}, {'index_name': 'PRIMARY', 'lock_type': 'RECORD', 'lock_mode': 'X', 'n': 10028}], 'row_locks': 10028, 'other_session': {'target': {'transfer_id': 10000, 'sender_account_id': 7293}, 'result': 'ERROR 1205', 'ms': 2012.9}, 'explain': [{'id': 1, 'select_type': 'UPDATE', 'table': 'lock_lab', 'partitions': None, 'type': 'index', 'possible_keys': None, 'key': 'PRIMARY', 'key_len': '8', 'ref': None, 'rows': 9760, 'filtered': 100.0, 'Extra': 'Using where'}]}
-  index {'updated_rows': 6, 'locks': [{'index_name': '(table)', 'lock_type': 'TABLE', 'lock_mode': 'IX', 'n': 1}, {'index_name': 'idx_sender', 'lock_type': 'RECORD', 'lock_mode': 'X', 'n': 6}, {'index_name': 'idx_sender', 'lock_type': 'RECORD', 'lock_mode': 'X,GAP', 'n': 1}, {'index_name': 'PRIMARY', 'lock_type': 'RECORD', 'lock_mode': 'X,REC_NOT_GAP', 'n': 6}], 'row_locks': 13, 'other_session': {'target': {'transfer_id': 10000, 'sender_account_id': 7293}, 'result': '성공', 'ms': 0.7}, 'explain': [{'id': 1, 'select_type': 'UPDATE', 'table': 'lock_lab', 'partitions': None, 'type': 'range', 'possible_keys': 'idx_sender', 'key': 'idx_sender', 'key_len': '4', 'ref': 'const', 'rows': 6, 'filtered': 100.0, 'Extra': 'Using where'}]}
+  no_index {'updated_rows': 6, 'locks': [{'index_name': '(table)', 'lock_type': 'TABLE', 'lock_mode': 'IX', 'n': 1}, {'index_name': 'PRIMARY', 'lock_type': 'RECORD', 'lock_mode': 'X', 'n': 10028}], 'row_locks': 10028, 'other_session': {'target': {'transfer_id': 10000, 'sender_account_id': 7293}, 'result': 'ERROR 1205', 'ms': 2005.0}, 'explain': [{'id': 1, 'select_type': 'UPDATE', 'table': 'lock_lab', 'partitions': None, 'type': 'index', 'possible_keys': None, 'key': 'PRIMARY', 'key_len': '8', 'ref': None, 'rows': 9760, 'filtered': 100.0, 'Extra': 'Using where'}]}
+  index {'updated_rows': 6, 'locks': [{'index_name': '(table)', 'lock_type': 'TABLE', 'lock_mode': 'IX', 'n': 1}, {'index_name': 'idx_sender', 'lock_type': 'RECORD', 'lock_mode': 'X', 'n': 6}, {'index_name': 'idx_sender', 'lock_type': 'RECORD', 'lock_mode': 'X,GAP', 'n': 1}, {'index_name': 'PRIMARY', 'lock_type': 'RECORD', 'lock_mode': 'X,REC_NOT_GAP', 'n': 6}], 'row_locks': 13, 'other_session': {'target': {'transfer_id': 10000, 'sender_account_id': 7293}, 'result': '성공', 'ms': 0.8}, 'explain': [{'id': 1, 'select_type': 'UPDATE', 'table': 'lock_lab', 'partitions': None, 'type': 'range', 'possible_keys': 'idx_sender', 'key': 'idx_sender', 'key_len': '4', 'ref': 'const', 'rows': 6, 'filtered': 100.0, 'Extra': 'Using where'}]}
   저장: results/raw/03c_lock_range.json
 [실험 4] 배치 재처리
- Container bank-lab-mysql Running 
- Container bank-lab-mysql Waiting 
- Container bank-lab-mysql Healthy 
- Container bank-lab-runner-run-e32bca4e7e5d Creating 
- Container bank-lab-runner-run-e32bca4e7e5d Created 
-  checkpoint_first {'checkpoint_after_crash': 1100, 'applied_before_resume': 1000, 'resume': {'start_after': 1100, 'skipped': 0, 'applied': 900}, 'resume_ms': 236.4, 'targets': 2000, 'missing': 100, 'duplicated': 0, 'applied': 1900, 'check': {'negative_balance': 0, 'total_diff': 0, 'broken_transfers': 0, 'orphan_entries': 0, 'balance_mismatch': 0}}
-  data_first_no_unique {'checkpoint_after_crash': 1000, 'applied_before_resume': 1100, 'resume': {'start_after': 1000, 'skipped': 0, 'applied': 1000}, 'resume_ms': 240.2, 'targets': 2000, 'missing': 0, 'duplicated': 100, 'applied': 2100, 'check': {'negative_balance': 0, 'total_diff': 0, 'broken_transfers': 0, 'orphan_entries': 0, 'balance_mismatch': 0}}
-  data_first_unique {'checkpoint_after_crash': 1000, 'applied_before_resume': 1100, 'resume': {'start_after': 1000, 'skipped': 100, 'applied': 900}, 'resume_ms': 240.0, 'targets': 2000, 'missing': 0, 'duplicated': 0, 'applied': 2000, 'check': {'negative_balance': 0, 'total_diff': 0, 'broken_transfers': 0, 'orphan_entries': 0, 'balance_mismatch': 0}}
-  same_tx {'checkpoint_after_crash': 1000, 'applied_before_resume': 1000, 'resume': {'start_after': 1000, 'skipped': 0, 'applied': 1000}, 'resume_ms': 311.6, 'targets': 2000, 'missing': 0, 'duplicated': 0, 'applied': 2000, 'check': {'negative_balance': 0, 'total_diff': 0, 'broken_transfers': 0, 'orphan_entries': 0, 'balance_mismatch': 0}}
+  checkpoint_first {'checkpoint_after_crash': 1100, 'applied_before_resume': 1000, 'resume': {'start_after': 1100, 'skipped': 0, 'applied': 900}, 'resume_ms': 224.9, 'targets': 2000, 'missing': 100, 'duplicated': 0, 'applied': 1900, 'check': {'negative_balance': 0, 'total_diff': 0, 'broken_transfers': 0, 'orphan_entries': 0, 'balance_mismatch': 0}}
+  data_first_no_unique {'checkpoint_after_crash': 1000, 'applied_before_resume': 1100, 'resume': {'start_after': 1000, 'skipped': 0, 'applied': 1000}, 'resume_ms': 222.8, 'targets': 2000, 'missing': 0, 'duplicated': 100, 'applied': 2100, 'check': {'negative_balance': 0, 'total_diff': 0, 'broken_transfers': 0, 'orphan_entries': 0, 'balance_mismatch': 0}}
+  data_first_unique {'checkpoint_after_crash': 1000, 'applied_before_resume': 1100, 'resume': {'start_after': 1000, 'skipped': 100, 'applied': 900}, 'resume_ms': 230.2, 'targets': 2000, 'missing': 0, 'duplicated': 0, 'applied': 2000, 'check': {'negative_balance': 0, 'total_diff': 0, 'broken_transfers': 0, 'orphan_entries': 0, 'balance_mismatch': 0}}
+  same_tx {'checkpoint_after_crash': 1000, 'applied_before_resume': 1000, 'resume': {'start_after': 1000, 'skipped': 0, 'applied': 1000}, 'resume_ms': 236.7, 'targets': 2000, 'missing': 0, 'duplicated': 0, 'applied': 2000, 'check': {'negative_balance': 0, 'total_diff': 0, 'broken_transfers': 0, 'orphan_entries': 0, 'balance_mismatch': 0}}
   임의 중단 1052 1000 0 0 0
   임의 중단 510 500 0 0 0
   임의 중단 840 800 0 0 0
   임의 중단 1762 1700 0 0 0
   임의 중단 819 800 0 0 0
-  복구 시간 {'kill_item': 1850, 'resume_ms': [102.8, 63.4, 76.4, 73.7, 75.8], 'full_restart_ms': [296.4, 274.1, 253.0, 302.8, 283.2]}
+  복구 시간 {'kill_item': 1850, 'resume_ms': [81.1, 79.5, 79.3, 73.4, 62.7], 'full_restart_ms': [245.1, 255.2, 251.1, 224.5, 244.1]}
   중복 요청 no_unique sequential {'applied': [True, True], 'a': 40000, 'b': 160000, 'transfers': 2, 'check': {'negative_balance': 0, 'total_diff': 0, 'broken_transfers': 0, 'orphan_entries': 0, 'balance_mismatch': 0}}
   중복 요청 no_unique concurrent {'applied': [True, True], 'a': 40000, 'b': 160000, 'transfers': 2, 'check': {'negative_balance': 0, 'total_diff': 0, 'broken_transfers': 0, 'orphan_entries': 0, 'balance_mismatch': 0}}
   중복 요청 unique sequential {'applied': [True, False], 'a': 70000, 'b': 130000, 'transfers': 1, 'check': {'negative_balance': 0, 'total_diff': 0, 'broken_transfers': 0, 'orphan_entries': 0, 'balance_mismatch': 0}}
   중복 요청 unique concurrent {'applied': [True, False], 'a': 70000, 'b': 130000, 'transfers': 1, 'check': {'negative_balance': 0, 'total_diff': 0, 'broken_transfers': 0, 'orphan_entries': 0, 'balance_mismatch': 0}}
   저장: results/raw/04_batch.json
 [실험 5] 백업과 복원
- Container bank-lab-mysql Running 
- Container bank-lab-mysql Waiting 
- Container bank-lab-mysql Healthy 
- Container bank-lab-runner-run-36d6b99da5ae Creating 
- Container bank-lab-runner-run-36d6b99da5ae Created 
-  {'dump_ms': 591, 'restore_ms': 4397, 'file_mb': 39.9, 'identical': True, 'databases': {'bank': {'rows': {'accounts': 10000, 'transfers': 200000, 'account_transactions': 400000, 'opening_balances': 10000}, 'checksum': {'accounts': 2804213017, 'transfers': 105689299, 'account_transactions': 2183050354, 'opening_balances': 1530577834}, 'sum_balance': 53980000000, 'sum_amount': 10098234000, 'constraints': 19, 'check': {'negative_balance': 0, 'total_diff': 0, 'broken_transfers': 0, 'orphan_entries': 0, 'balance_mismatch': 0}}, 'bank_restore': {'rows': {'accounts': 10000, 'transfers': 200000, 'account_transactions': 400000, 'opening_balances': 10000}, 'checksum': {'accounts': 2804213017, 'transfers': 105689299, 'account_transactions': 2183050354, 'opening_balances': 1530577834}, 'sum_balance': 53980000000, 'sum_amount': 10098234000, 'constraints': 19, 'check': {'negative_balance': 0, 'total_diff': 0, 'broken_transfers': 0, 'orphan_entries': 0, 'balance_mismatch': 0}}}}
+  {'dump_ms': 503, 'restore_ms': 3685, 'file_mb': 39.9, 'identical': True, 'databases': {'bank': {'rows': {'accounts': 10000, 'transfers': 200000, 'account_transactions': 400000, 'opening_balances': 10000}, 'checksum': {'accounts': 2804213017, 'transfers': 105689299, 'account_transactions': 2183050354, 'opening_balances': 1530577834}, 'sum_balance': 53980000000, 'sum_amount': 10098234000, 'constraints': 19, 'check': {'negative_balance': 0, 'total_diff': 0, 'broken_transfers': 0, 'orphan_entries': 0, 'balance_mismatch': 0}}, 'bank_restore': {'rows': {'accounts': 10000, 'transfers': 200000, 'account_transactions': 400000, 'opening_balances': 10000}, 'checksum': {'accounts': 2804213017, 'transfers': 105689299, 'account_transactions': 2183050354, 'opening_balances': 1530577834}, 'sum_balance': 53980000000, 'sum_amount': 10098234000, 'constraints': 19, 'check': {'negative_balance': 0, 'total_diff': 0, 'broken_transfers': 0, 'orphan_entries': 0, 'balance_mismatch': 0}}}}
   저장: results/raw/05_restore.json
+[실험 6] 서버 전환
+  0 async healthy {'acked_before_kill': 4347, 'lost': 0, 'duplicated': 0, 'acked_after_failover': 1282, 'retried_already_saved': 0, 'tps_normal': 2044.0, 'acked_during_cut': None, 'downtime_s': 4.15, 'detect_s': 3.37, 'promote_s': 0.022, 'check': {'negative_balance': 0, 'total_diff': 0, 'broken_transfers': 0, 'orphan_entries': 0, 'balance_mismatch': 0}}
+  0 async cut {'acked_before_kill': 6556, 'lost': 2403, 'duplicated': 0, 'acked_after_failover': 1078, 'retried_already_saved': 0, 'tps_normal': 2072.2, 'acked_during_cut': 2150, 'downtime_s': 4.14, 'detect_s': 3.39, 'promote_s': 0.032, 'check': {'negative_balance': 0, 'total_diff': 0, 'broken_transfers': 0, 'orphan_entries': 0, 'balance_mismatch': 0}}
+  0 semisync healthy {'acked_before_kill': 3958, 'lost': 0, 'duplicated': 0, 'acked_after_failover': 2792, 'retried_already_saved': 0, 'tps_normal': 1891.6, 'acked_during_cut': None, 'downtime_s': 4.15, 'detect_s': 3.37, 'promote_s': 0.023, 'check': {'negative_balance': 0, 'total_diff': 0, 'broken_transfers': 0, 'orphan_entries': 0, 'balance_mismatch': 0}}
+  0 semisync cut {'acked_before_kill': 3917, 'lost': 0, 'duplicated': 0, 'acked_after_failover': 2787, 'retried_already_saved': 0, 'tps_normal': 1955.7, 'acked_during_cut': 0, 'downtime_s': 4.15, 'detect_s': 3.35, 'promote_s': 0.022, 'check': {'negative_balance': 0, 'total_diff': 0, 'broken_transfers': 0, 'orphan_entries': 0, 'balance_mismatch': 0}}
+  1 async cut {'acked_before_kill': 6479, 'lost': 2646, 'duplicated': 0, 'acked_after_failover': 2813, 'retried_already_saved': 0, 'tps_normal': 1915.2, 'acked_during_cut': 2363, 'downtime_s': 4.14, 'detect_s': 3.35, 'promote_s': 0.023, 'check': {'negative_balance': 0, 'total_diff': 0, 'broken_transfers': 0, 'orphan_entries': 0, 'balance_mismatch': 0}}
+  1 semisync healthy {'acked_before_kill': 4105, 'lost': 0, 'duplicated': 0, 'acked_after_failover': 2786, 'retried_already_saved': 0, 'tps_normal': 1964.2, 'acked_during_cut': None, 'downtime_s': 4.15, 'detect_s': 3.4, 'promote_s': 0.014, 'check': {'negative_balance': 0, 'total_diff': 0, 'broken_transfers': 0, 'orphan_entries': 0, 'balance_mismatch': 0}}
+  1 semisync cut {'acked_before_kill': 4006, 'lost': 0, 'duplicated': 0, 'acked_after_failover': 2696, 'retried_already_saved': 0, 'tps_normal': 2000.1, 'acked_during_cut': 0, 'downtime_s': 4.15, 'detect_s': 3.32, 'promote_s': 0.023, 'check': {'negative_balance': 0, 'total_diff': 0, 'broken_transfers': 0, 'orphan_entries': 0, 'balance_mismatch': 0}}
+  1 async healthy {'acked_before_kill': 4234, 'lost': 0, 'duplicated': 0, 'acked_after_failover': 2887, 'retried_already_saved': 0, 'tps_normal': 2028.9, 'acked_during_cut': None, 'downtime_s': 4.13, 'detect_s': 3.4, 'promote_s': 0.024, 'check': {'negative_balance': 0, 'total_diff': 0, 'broken_transfers': 0, 'orphan_entries': 0, 'balance_mismatch': 0}}
+  2 semisync healthy {'acked_before_kill': 4194, 'lost': 0, 'duplicated': 0, 'acked_after_failover': 2886, 'retried_already_saved': 0, 'tps_normal': 2007.9, 'acked_during_cut': None, 'downtime_s': 4.13, 'detect_s': 3.38, 'promote_s': 0.011, 'check': {'negative_balance': 0, 'total_diff': 0, 'broken_transfers': 0, 'orphan_entries': 0, 'balance_mismatch': 0}}
+  2 semisync cut {'acked_before_kill': 4260, 'lost': 0, 'duplicated': 0, 'acked_after_failover': 2812, 'retried_already_saved': 0, 'tps_normal': 2126.7, 'acked_during_cut': 0, 'downtime_s': 4.13, 'detect_s': 3.33, 'promote_s': 0.021, 'check': {'negative_balance': 0, 'total_diff': 0, 'broken_transfers': 0, 'orphan_entries': 0, 'balance_mismatch': 0}}
+  2 async healthy {'acked_before_kill': 3975, 'lost': 0, 'duplicated': 0, 'acked_after_failover': 2626, 'retried_already_saved': 0, 'tps_normal': 1894.3, 'acked_during_cut': None, 'downtime_s': 4.14, 'detect_s': 3.4, 'promote_s': 0.024, 'check': {'negative_balance': 0, 'total_diff': 0, 'broken_transfers': 0, 'orphan_entries': 0, 'balance_mismatch': 0}}
+  2 async cut {'acked_before_kill': 7496, 'lost': 2865, 'duplicated': 0, 'acked_after_failover': 2386, 'retried_already_saved': 0, 'tps_normal': 2312.0, 'acked_during_cut': 2607, 'downtime_s': 4.16, 'detect_s': 3.38, 'promote_s': 0.011, 'check': {'negative_balance': 0, 'total_diff': 0, 'broken_transfers': 0, 'orphan_entries': 0, 'balance_mismatch': 0}}
+  저장: results/raw/06_failover.json
+[실험 7] 시점 복구
+  {'accident_rows': 10000, 'accident_gtid': '284851ee-0468-11f2-89cb-861bd5f18a23:501', 'damaged': {'negative_balance': 0, 'total_diff': -43980000000, 'broken_transfers': 0, 'orphan_entries': 0, 'balance_mismatch': 10000}, 'dump_ms': 474, 'restore_ms': 3314, 'replay_ms': 311.1, 'backup_only': {'found': 0, 'check': {'negative_balance': 0, 'total_diff': 0, 'broken_transfers': 0, 'orphan_entries': 0, 'balance_mismatch': 0}}, 'recovered': {'good': 500, 'later': 0, 'check': {'negative_balance': 0, 'total_diff': 0, 'broken_transfers': 0, 'orphan_entries': 0, 'balance_mismatch': 0}}, 'reprocessed': {'sent': 600, 'applied': 100, 'found': 600, 'check': {'negative_balance': 0, 'total_diff': 0, 'broken_transfers': 0, 'orphan_entries': 0, 'balance_mismatch': 0}}}
+  {'accident_rows': 10000, 'accident_gtid': '284851ee-0468-11f2-89cb-861bd5f18a23:501', 'damaged': {'negative_balance': 0, 'total_diff': -43980000000, 'broken_transfers': 0, 'orphan_entries': 0, 'balance_mismatch': 10000}, 'dump_ms': 411, 'restore_ms': 3271, 'replay_ms': 327.4, 'backup_only': {'found': 0, 'check': {'negative_balance': 0, 'total_diff': 0, 'broken_transfers': 0, 'orphan_entries': 0, 'balance_mismatch': 0}}, 'recovered': {'good': 500, 'later': 0, 'check': {'negative_balance': 0, 'total_diff': 0, 'broken_transfers': 0, 'orphan_entries': 0, 'balance_mismatch': 0}}, 'reprocessed': {'sent': 600, 'applied': 100, 'found': 600, 'check': {'negative_balance': 0, 'total_diff': 0, 'broken_transfers': 0, 'orphan_entries': 0, 'balance_mismatch': 0}}}
+  {'accident_rows': 10000, 'accident_gtid': '284851ee-0468-11f2-89cb-861bd5f18a23:501', 'damaged': {'negative_balance': 0, 'total_diff': -43980000000, 'broken_transfers': 0, 'orphan_entries': 0, 'balance_mismatch': 10000}, 'dump_ms': 402, 'restore_ms': 3211, 'replay_ms': 311.1, 'backup_only': {'found': 0, 'check': {'negative_balance': 0, 'total_diff': 0, 'broken_transfers': 0, 'orphan_entries': 0, 'balance_mismatch': 0}}, 'recovered': {'good': 500, 'later': 0, 'check': {'negative_balance': 0, 'total_diff': 0, 'broken_transfers': 0, 'orphan_entries': 0, 'balance_mismatch': 0}}, 'reprocessed': {'sent': 600, 'applied': 100, 'found': 600, 'check': {'negative_balance': 0, 'total_diff': 0, 'broken_transfers': 0, 'orphan_entries': 0, 'balance_mismatch': 0}}}
+  저장: results/raw/07_pitr.json
 [그래프]
- Container bank-lab-mysql Running 
- Container bank-lab-mysql Waiting 
- Container bank-lab-mysql Healthy 
- Container bank-lab-runner-run-6e31c28abc34 Creating 
- Container bank-lab-runner-run-6e31c28abc34 Created 
   그래프: 1_query_time.png
   그래프: 2_index_cost.png
   그래프: 3_lost_update.png
   그래프: 4_deadlock.png
   그래프: 5_batch.png
+  그래프: 6_memory.png
+  그래프: 7_failover.png

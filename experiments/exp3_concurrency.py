@@ -2,7 +2,7 @@
 import sys, threading
 from .common import *
 
-ROUNDS = 5
+ROUNDS = 12   # 방식 수 4와 6의 공배수라 실행 순서가 고르게 돌아간다. 여기에 버리는 준비 실행 1회를 더한다
 
 
 class Insufficient(Exception):
@@ -79,7 +79,7 @@ def part_a(admin):
     threads, per, amt, start = 16, 50, 1_000, 500_000   # 800건 요청, 500건만 감당 가능한 잔액
     out["load_config"] = {"threads": threads, "requests": threads * per, "amount": amt, "initial_balance": start, "affordable": start // amt, "rounds": ROUNDS}
     out["load"] = {m: [] for m in W_MODES}
-    for r in range(ROUNDS):
+    for r in range(-1, ROUNDS):
         for mode in W_MODES[r % 4:] + W_MODES[:r % 4]:
             reset(admin); set_balance(admin, 101, start)
             ok, lat = [0] * threads, [[] for _ in range(threads)]
@@ -91,11 +91,14 @@ def part_a(admin):
                     lat[i].append(t.ms)
             sec = run_threads(threads, f)
             allat = [x for l in lat for x in l]; chk = check(admin)
+            if r < 0: continue
             out["load"][mode].append({"success": sum(ok), "rejected": threads * per - sum(ok), "seconds": round(sec, 3), "tps": round(sum(ok) / sec, 1),
                 "p50_ms": round(pct(allat, .5), 2), "p95_ms": round(pct(allat, .95), 2), "lock_wait_ms": status(admin, "Innodb_row_lock_time") - w0,
                 "final_balance": balance(admin, 101), "money_created": chk["total_diff"], "check": chk})
     for m, rs in out["load"].items():
         print("  부하 ", m, [(r["success"], r["tps"], r["money_created"], r["p95_ms"]) for r in rs])
+    tps = lambda m: [r["tps"] for r in out["load"][m]]
+    out["ratio"] = {"conditional_vs_for_update": ratio_ci(tps("conditional"), tps("for_update"))}; print("  비율", out["ratio"])
     save("03a_withdraw", out)
 
 
@@ -155,7 +158,7 @@ def part_b(admin):
         a = zlib.crc32(f"a{i}-{j}".encode()) % pool; b = zlib.crc32(f"b{i}-{j}".encode()) % (pool - 1)
         return 101 + a, 101 + (b if b < a else b + 1)
     n = len(B_MODES)
-    for r in range(ROUNDS):
+    for r in range(-1, ROUNDS):
         for mode in B_MODES[r % n:] + B_MODES[:r % n]:
             reset(admin)
             ok, dead, lat = [0] * threads, [0] * threads, [[] for _ in range(threads)]
@@ -172,11 +175,14 @@ def part_b(admin):
                                 dead[i] += 1; time.sleep(0.002 * (k + 1))
                     lat[i].append(t.ms)
             sec = run_threads(threads, f); al = [x for l in lat for x in l]
+            if r < 0: continue
             out["load"][mode].append({"success": sum(ok), "failed": threads * per - sum(ok), "deadlocks": sum(dead), "deadlocks_innodb": deadlock_counter(admin) - d0,
                 "seconds": round(sec, 3), "tps": round(sum(ok) / sec, 1), "p50_ms": round(pct(al, .5), 2), "p95_ms": round(pct(al, .95), 2),
                 "lock_wait_ms": status(admin, "Innodb_row_lock_time") - w0, "lock_waits": status(admin, "Innodb_row_lock_waits") - k0, "check": check(admin)})
     for m, rs in out["load"].items():
         print("  부하 ", m, [(r["success"], r["deadlocks"], r["tps"], r["p95_ms"], r["lock_wait_ms"], violations(r["check"])) for r in rs])
+    tps = lambda m: [r["tps"] for r in out["load"][m]]
+    out["ratio"] = {"ordered_vs_unordered": ratio_ci(tps("ordered"), tps("unordered")), "outside_vs_inside": ratio_ci(tps("ordered_work_outside"), tps("ordered_work_inside"))}; print("  비율", out["ratio"])
     save("03b_deadlock", out)
 
 

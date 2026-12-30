@@ -21,6 +21,25 @@ services:
       timeout: 3s
       retries: 60
 
+  # 실험 1에서 메모리가 부족한 조건을 만들 때만 띄운다
+  mysql-small:
+    image: mysql:8.4.13
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      TZ: Asia/Seoul
+    volumes:
+      - mysql-small-data:/var/lib/mysql
+      - ./mysql/my.cnf:/etc/mysql/conf.d/lab.cnf:ro
+      - ./mysql/small.cnf:/etc/mysql/conf.d/z-small.cnf:ro
+    cpus: 4
+    mem_limit: 1g
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 3s
+      timeout: 3s
+      retries: 60
+    profiles: ["small"]
+
   runner:
     build: ./runner
     image: bank-lab-runner
@@ -38,3 +57,4 @@ services:
 
 volumes:
   mysql-data:
+  mysql-small-data:

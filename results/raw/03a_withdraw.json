@@ -4,11 +4,11 @@
       "sessions": [
         {
           "success": true,
-          "max_statement_ms": 3.4
+          "max_statement_ms": 1.2
         },
         {
           "success": true,
-          "max_statement_ms": 3.5
+          "max_statement_ms": 1.4
         }
       ],
       "final_balance": 30000,
@@ -25,11 +25,11 @@
       "sessions": [
         {
           "success": true,
-          "max_statement_ms": 3.0
+          "max_statement_ms": 1.1
         },
         {
           "success": true,
-          "max_statement_ms": 0.7
+          "max_statement_ms": 7.6
         }
       ],
       "final_balance": 30000,
@@ -46,11 +46,11 @@
       "sessions": [
         {
           "success": true,
-          "max_statement_ms": 1.2
+          "max_statement_ms": 0.7
         },
         {
           "success": false,
-          "max_statement_ms": 207.0
+          "max_statement_ms": 214.2
         }
       ],
       "final_balance": 30000,
@@ -66,12 +66,12 @@
     "conditional": {
       "sessions": [
         {
-          "success": false,
-          "max_statement_ms": 2.5
+          "success": true,
+          "max_statement_ms": 0.8
         },
         {
-          "success": true,
-          "max_statement_ms": 0.4
+          "success": false,
+          "max_statement_ms": 5.4
         }
       ],
       "final_balance": 30000,
@@ -90,11 +90,29 @@
       {
         "success": 800,
         "rejected": 0,
-        "seconds": 0.461,
-        "tps": 1737.1,
-        "p50_ms": 8.4,
-        "p95_ms": 12.05,
-        "lock_wait_ms": 2103,
+        "seconds": 0.524,
+        "tps": 1525.5,
+        "p50_ms": 10.07,
+        "p95_ms": 14.46,
+        "lock_wait_ms": 2946,
+        "final_balance": 385000,
+        "money_created": 685000,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 685000,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 1
+        }
+      },
+      {
+        "success": 800,
+        "rejected": 0,
+        "seconds": 0.518,
+        "tps": 1545.0,
+        "p50_ms": 9.89,
+        "p95_ms": 13.53,
+        "lock_wait_ms": 2668,
         "final_balance": 390000,
         "money_created": 690000,
         "check": {
@@ -108,11 +126,11 @@
       {
         "success": 800,
         "rejected": 0,
-        "seconds": 0.577,
-        "tps": 1387.1,
-        "p50_ms": 10.9,
-        "p95_ms": 16.03,
-        "lock_wait_ms": 3196,
+        "seconds": 0.532,
+        "tps": 1502.9,
+        "p50_ms": 10.03,
+        "p95_ms": 14.47,
+        "lock_wait_ms": 2931,
         "final_balance": 384000,
         "money_created": 684000,
         "check": {
@@ -126,16 +144,16 @@
       {
         "success": 800,
         "rejected": 0,
-        "seconds": 0.51,
-        "tps": 1567.6,
-        "p50_ms": 9.62,
-        "p95_ms": 13.54,
-        "lock_wait_ms": 2736,
-        "final_balance": 392000,
-        "money_created": 692000,
+        "seconds": 0.511,
+        "tps": 1565.9,
+        "p50_ms": 9.86,
+        "p95_ms": 13.28,
+        "lock_wait_ms": 2816,
+        "final_balance": 385000,
+        "money_created": 685000,
         "check": {
           "negative_balance": 0,
-          "total_diff": 692000,
+          "total_diff": 685000,
           "broken_transfers": 0,
           "orphan_entries": 0,
           "balance_mismatch": 1
@@ -144,16 +162,16 @@
       {
         "success": 800,
         "rejected": 0,
-        "seconds": 0.715,
-        "tps": 1118.3,
-        "p50_ms": 12.81,
-        "p95_ms": 22.33,
-        "lock_wait_ms": 4202,
-        "final_balance": 387000,
-        "money_created": 687000,
+        "seconds": 0.516,
+        "tps": 1549.1,
+        "p50_ms": 9.99,
+        "p95_ms": 13.52,
+        "lock_wait_ms": 2725,
+        "final_balance": 390000,
+        "money_created": 690000,
         "check": {
           "negative_balance": 0,
-          "total_diff": 687000,
+          "total_diff": 690000,
           "broken_transfers": 0,
           "orphan_entries": 0,
           "balance_mismatch": 1
@@ -162,16 +180,124 @@
       {
         "success": 800,
         "rejected": 0,
-        "seconds": 0.533,
-        "tps": 1501.2,
-        "p50_ms": 10.2,
-        "p95_ms": 13.84,
-        "lock_wait_ms": 3041,
-        "final_balance": 388000,
-        "money_created": 688000,
+        "seconds": 0.5,
+        "tps": 1598.5,
+        "p50_ms": 9.51,
+        "p95_ms": 12.89,
+        "lock_wait_ms": 2783,
+        "final_balance": 383000,
+        "money_created": 683000,
         "check": {
           "negative_balance": 0,
-          "total_diff": 688000,
+          "total_diff": 683000,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 1
+        }
+      },
+      {
+        "success": 800,
+        "rejected": 0,
+        "seconds": 0.515,
+        "tps": 1553.2,
+        "p50_ms": 10.05,
+        "p95_ms": 13.62,
+        "lock_wait_ms": 2718,
+        "final_balance": 389000,
+        "money_created": 689000,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 689000,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 1
+        }
+      },
+      {
+        "success": 800,
+        "rejected": 0,
+        "seconds": 0.535,
+        "tps": 1495.4,
+        "p50_ms": 9.97,
+        "p95_ms": 15.85,
+        "lock_wait_ms": 2709,
+        "final_balance": 389000,
+        "money_created": 689000,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 689000,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 1
+        }
+      },
+      {
+        "success": 800,
+        "rejected": 0,
+        "seconds": 0.525,
+        "tps": 1523.5,
+        "p50_ms": 9.65,
+        "p95_ms": 16.26,
+        "lock_wait_ms": 2857,
+        "final_balance": 390000,
+        "money_created": 690000,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 690000,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 1
+        }
+      },
+      {
+        "success": 800,
+        "rejected": 0,
+        "seconds": 0.496,
+        "tps": 1612.5,
+        "p50_ms": 9.47,
+        "p95_ms": 12.48,
+        "lock_wait_ms": 2549,
+        "final_balance": 389000,
+        "money_created": 689000,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 689000,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 1
+        }
+      },
+      {
+        "success": 800,
+        "rejected": 0,
+        "seconds": 0.517,
+        "tps": 1548.7,
+        "p50_ms": 9.8,
+        "p95_ms": 13.17,
+        "lock_wait_ms": 2749,
+        "final_balance": 389000,
+        "money_created": 689000,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 689000,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 1
+        }
+      },
+      {
+        "success": 800,
+        "rejected": 0,
+        "seconds": 0.532,
+        "tps": 1504.9,
+        "p50_ms": 9.97,
+        "p95_ms": 14.35,
+        "lock_wait_ms": 2987,
+        "final_balance": 386000,
+        "money_created": 686000,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 686000,
           "broken_transfers": 0,
           "orphan_entries": 0,
           "balance_mismatch": 1
@@ -182,11 +308,11 @@
       {
         "success": 800,
         "rejected": 0,
-        "seconds": 0.639,
-        "tps": 1252.0,
-        "p50_ms": 12.51,
-        "p95_ms": 16.83,
-        "lock_wait_ms": 9172,
+        "seconds": 0.597,
+        "tps": 1340.0,
+        "p50_ms": 12.25,
+        "p95_ms": 14.42,
+        "lock_wait_ms": 8559,
         "final_balance": 450000,
         "money_created": 750000,
         "check": {
@@ -200,11 +326,11 @@
       {
         "success": 800,
         "rejected": 0,
-        "seconds": 0.734,
-        "tps": 1089.2,
-        "p50_ms": 13.17,
-        "p95_ms": 22.01,
-        "lock_wait_ms": 10539,
+        "seconds": 0.613,
+        "tps": 1306.0,
+        "p50_ms": 12.2,
+        "p95_ms": 14.59,
+        "lock_wait_ms": 8772,
         "final_balance": 450000,
         "money_created": 750000,
         "check": {
@@ -218,11 +344,11 @@
       {
         "success": 800,
         "rejected": 0,
-        "seconds": 0.664,
-        "tps": 1204.3,
-        "p50_ms": 12.58,
-        "p95_ms": 16.81,
-        "lock_wait_ms": 9515,
+        "seconds": 0.614,
+        "tps": 1303.2,
+        "p50_ms": 12.28,
+        "p95_ms": 15.25,
+        "lock_wait_ms": 8794,
         "final_balance": 450000,
         "money_created": 750000,
         "check": {
@@ -236,11 +362,11 @@
       {
         "success": 800,
         "rejected": 0,
-        "seconds": 0.637,
-        "tps": 1255.4,
-        "p50_ms": 12.35,
-        "p95_ms": 15.68,
-        "lock_wait_ms": 9123,
+        "seconds": 0.59,
+        "tps": 1355.5,
+        "p50_ms": 12.05,
+        "p95_ms": 12.92,
+        "lock_wait_ms": 8441,
         "final_balance": 450000,
         "money_created": 750000,
         "check": {
@@ -254,11 +380,137 @@
       {
         "success": 800,
         "rejected": 0,
-        "seconds": 0.621,
-        "tps": 1287.4,
-        "p50_ms": 12.18,
-        "p95_ms": 15.9,
-        "lock_wait_ms": 8925,
+        "seconds": 0.699,
+        "tps": 1144.1,
+        "p50_ms": 12.22,
+        "p95_ms": 20.58,
+        "lock_wait_ms": 9922,
+        "final_balance": 450000,
+        "money_created": 750000,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 750000,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 1
+        }
+      },
+      {
+        "success": 800,
+        "rejected": 0,
+        "seconds": 0.616,
+        "tps": 1297.8,
+        "p50_ms": 12.08,
+        "p95_ms": 15.2,
+        "lock_wait_ms": 8846,
+        "final_balance": 450000,
+        "money_created": 750000,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 750000,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 1
+        }
+      },
+      {
+        "success": 800,
+        "rejected": 0,
+        "seconds": 0.641,
+        "tps": 1247.4,
+        "p50_ms": 12.43,
+        "p95_ms": 17.17,
+        "lock_wait_ms": 9204,
+        "final_balance": 450000,
+        "money_created": 750000,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 750000,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 1
+        }
+      },
+      {
+        "success": 800,
+        "rejected": 0,
+        "seconds": 0.631,
+        "tps": 1267.3,
+        "p50_ms": 12.28,
+        "p95_ms": 17.08,
+        "lock_wait_ms": 9055,
+        "final_balance": 450000,
+        "money_created": 750000,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 750000,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 1
+        }
+      },
+      {
+        "success": 800,
+        "rejected": 0,
+        "seconds": 0.652,
+        "tps": 1227.0,
+        "p50_ms": 12.9,
+        "p95_ms": 17.62,
+        "lock_wait_ms": 9369,
+        "final_balance": 450000,
+        "money_created": 750000,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 750000,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 1
+        }
+      },
+      {
+        "success": 800,
+        "rejected": 0,
+        "seconds": 0.618,
+        "tps": 1295.2,
+        "p50_ms": 12.22,
+        "p95_ms": 16.03,
+        "lock_wait_ms": 8853,
+        "final_balance": 450000,
+        "money_created": 750000,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 750000,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 1
+        }
+      },
+      {
+        "success": 800,
+        "rejected": 0,
+        "seconds": 0.593,
+        "tps": 1349.9,
+        "p50_ms": 12.23,
+        "p95_ms": 13.1,
+        "lock_wait_ms": 8464,
+        "final_balance": 450000,
+        "money_created": 750000,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 750000,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 1
+        }
+      },
+      {
+        "success": 800,
+        "rejected": 0,
+        "seconds": 0.603,
+        "tps": 1326.8,
+        "p50_ms": 12.15,
+        "p95_ms": 14.54,
+        "lock_wait_ms": 8639,
         "final_balance": 450000,
         "money_created": 750000,
         "check": {
@@ -274,11 +526,11 @@
       {
         "success": 500,
         "rejected": 300,
-        "seconds": 0.747,
-        "tps": 669.6,
-        "p50_ms": 12.34,
-        "p95_ms": 40.69,
-        "lock_wait_ms": 10943,
+        "seconds": 0.495,
+        "tps": 1009.5,
+        "p50_ms": 12.38,
+        "p95_ms": 16.29,
+        "lock_wait_ms": 7256,
         "final_balance": 0,
         "money_created": 0,
         "check": {
@@ -292,11 +544,11 @@
       {
         "success": 500,
         "rejected": 300,
-        "seconds": 0.502,
-        "tps": 996.2,
-        "p50_ms": 12.77,
-        "p95_ms": 17.39,
-        "lock_wait_ms": 7352,
+        "seconds": 0.456,
+        "tps": 1095.3,
+        "p50_ms": 12.21,
+        "p95_ms": 14.26,
+        "lock_wait_ms": 6681,
         "final_balance": 0,
         "money_created": 0,
         "check": {
@@ -310,11 +562,11 @@
       {
         "success": 500,
         "rejected": 300,
-        "seconds": 0.513,
-        "tps": 975.2,
-        "p50_ms": 12.51,
-        "p95_ms": 20.4,
-        "lock_wait_ms": 7513,
+        "seconds": 0.469,
+        "tps": 1066.2,
+        "p50_ms": 12.38,
+        "p95_ms": 14.65,
+        "lock_wait_ms": 6865,
         "final_balance": 0,
         "money_created": 0,
         "check": {
@@ -328,11 +580,65 @@
       {
         "success": 500,
         "rejected": 300,
-        "seconds": 0.465,
-        "tps": 1075.7,
-        "p50_ms": 12.33,
+        "seconds": 0.47,
+        "tps": 1063.8,
+        "p50_ms": 12.23,
+        "p95_ms": 14.53,
+        "lock_wait_ms": 6871,
+        "final_balance": 0,
+        "money_created": 0,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 0,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 0
+        }
+      },
+      {
+        "success": 500,
+        "rejected": 300,
+        "seconds": 0.467,
+        "tps": 1069.7,
+        "p50_ms": 12.39,
+        "p95_ms": 14.41,
+        "lock_wait_ms": 6837,
+        "final_balance": 0,
+        "money_created": 0,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 0,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 0
+        }
+      },
+      {
+        "success": 500,
+        "rejected": 300,
+        "seconds": 0.477,
+        "tps": 1048.4,
+        "p50_ms": 12.37,
+        "p95_ms": 15.18,
+        "lock_wait_ms": 6978,
+        "final_balance": 0,
+        "money_created": 0,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 0,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 0
+        }
+      },
+      {
+        "success": 500,
+        "rejected": 300,
+        "seconds": 0.458,
+        "tps": 1092.6,
+        "p50_ms": 12.17,
         "p95_ms": 14.89,
-        "lock_wait_ms": 6798,
+        "lock_wait_ms": 6693,
         "final_balance": 0,
         "money_created": 0,
         "check": {
@@ -346,11 +652,83 @@
       {
         "success": 500,
         "rejected": 300,
-        "seconds": 1.09,
-        "tps": 458.6,
-        "p50_ms": 16.86,
-        "p95_ms": 54.94,
-        "lock_wait_ms": 16188,
+        "seconds": 0.512,
+        "tps": 976.4,
+        "p50_ms": 12.93,
+        "p95_ms": 17.16,
+        "lock_wait_ms": 7492,
+        "final_balance": 0,
+        "money_created": 0,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 0,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 0
+        }
+      },
+      {
+        "success": 500,
+        "rejected": 300,
+        "seconds": 0.489,
+        "tps": 1022.4,
+        "p50_ms": 12.52,
+        "p95_ms": 17.36,
+        "lock_wait_ms": 7165,
+        "final_balance": 0,
+        "money_created": 0,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 0,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 0
+        }
+      },
+      {
+        "success": 500,
+        "rejected": 300,
+        "seconds": 0.459,
+        "tps": 1088.5,
+        "p50_ms": 12.29,
+        "p95_ms": 13.9,
+        "lock_wait_ms": 6718,
+        "final_balance": 0,
+        "money_created": 0,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 0,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 0
+        }
+      },
+      {
+        "success": 500,
+        "rejected": 300,
+        "seconds": 0.468,
+        "tps": 1069.4,
+        "p50_ms": 12.27,
+        "p95_ms": 15.01,
+        "lock_wait_ms": 6840,
+        "final_balance": 0,
+        "money_created": 0,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 0,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 0
+        }
+      },
+      {
+        "success": 500,
+        "rejected": 300,
+        "seconds": 0.471,
+        "tps": 1060.6,
+        "p50_ms": 12.11,
+        "p95_ms": 13.66,
+        "lock_wait_ms": 6886,
         "final_balance": 0,
         "money_created": 0,
         "check": {
@@ -366,11 +744,11 @@
       {
         "success": 500,
         "rejected": 300,
-        "seconds": 0.436,
-        "tps": 1146.6,
-        "p50_ms": 10.94,
-        "p95_ms": 16.23,
-        "lock_wait_ms": 6272,
+        "seconds": 0.372,
+        "tps": 1344.6,
+        "p50_ms": 10.07,
+        "p95_ms": 12.16,
+        "lock_wait_ms": 5326,
         "final_balance": 0,
         "money_created": 0,
         "check": {
@@ -384,11 +762,11 @@
       {
         "success": 500,
         "rejected": 300,
-        "seconds": 0.525,
-        "tps": 952.7,
-        "p50_ms": 12.8,
-        "p95_ms": 21.62,
-        "lock_wait_ms": 7619,
+        "seconds": 0.375,
+        "tps": 1332.4,
+        "p50_ms": 9.83,
+        "p95_ms": 12.23,
+        "lock_wait_ms": 5359,
         "final_balance": 0,
         "money_created": 0,
         "check": {
@@ -402,11 +780,11 @@
       {
         "success": 500,
         "rejected": 300,
-        "seconds": 0.421,
-        "tps": 1188.0,
-        "p50_ms": 10.76,
-        "p95_ms": 15.24,
-        "lock_wait_ms": 6049,
+        "seconds": 0.39,
+        "tps": 1283.2,
+        "p50_ms": 9.96,
+        "p95_ms": 13.96,
+        "lock_wait_ms": 5575,
         "final_balance": 0,
         "money_created": 0,
         "check": {
@@ -420,11 +798,11 @@
       {
         "success": 500,
         "rejected": 300,
-        "seconds": 0.399,
-        "tps": 1251.7,
-        "p50_ms": 10.44,
-        "p95_ms": 13.48,
-        "lock_wait_ms": 5700,
+        "seconds": 0.376,
+        "tps": 1330.7,
+        "p50_ms": 9.96,
+        "p95_ms": 12.17,
+        "lock_wait_ms": 5367,
         "final_balance": 0,
         "money_created": 0,
         "check": {
@@ -438,11 +816,137 @@
       {
         "success": 500,
         "rejected": 300,
-        "seconds": 0.394,
-        "tps": 1268.2,
+        "seconds": 0.486,
+        "tps": 1028.9,
+        "p50_ms": 10.15,
+        "p95_ms": 22.18,
+        "lock_wait_ms": 7017,
+        "final_balance": 0,
+        "money_created": 0,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 0,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 0
+        }
+      },
+      {
+        "success": 500,
+        "rejected": 300,
+        "seconds": 0.376,
+        "tps": 1329.8,
+        "p50_ms": 10.15,
+        "p95_ms": 12.19,
+        "lock_wait_ms": 5380,
+        "final_balance": 0,
+        "money_created": 0,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 0,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 0
+        }
+      },
+      {
+        "success": 500,
+        "rejected": 300,
+        "seconds": 0.426,
+        "tps": 1174.5,
+        "p50_ms": 10.11,
+        "p95_ms": 17.39,
+        "lock_wait_ms": 6119,
+        "final_balance": 0,
+        "money_created": 0,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 0,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 0
+        }
+      },
+      {
+        "success": 500,
+        "rejected": 300,
+        "seconds": 0.393,
+        "tps": 1273.3,
         "p50_ms": 9.95,
-        "p95_ms": 14.83,
-        "lock_wait_ms": 5659,
+        "p95_ms": 14.48,
+        "lock_wait_ms": 5632,
+        "final_balance": 0,
+        "money_created": 0,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 0,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 0
+        }
+      },
+      {
+        "success": 500,
+        "rejected": 300,
+        "seconds": 0.376,
+        "tps": 1329.5,
+        "p50_ms": 10.1,
+        "p95_ms": 12.22,
+        "lock_wait_ms": 5373,
+        "final_balance": 0,
+        "money_created": 0,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 0,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 0
+        }
+      },
+      {
+        "success": 500,
+        "rejected": 300,
+        "seconds": 0.391,
+        "tps": 1279.9,
+        "p50_ms": 9.93,
+        "p95_ms": 13.53,
+        "lock_wait_ms": 5599,
+        "final_balance": 0,
+        "money_created": 0,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 0,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 0
+        }
+      },
+      {
+        "success": 500,
+        "rejected": 300,
+        "seconds": 0.381,
+        "tps": 1312.8,
+        "p50_ms": 9.94,
+        "p95_ms": 12.17,
+        "lock_wait_ms": 5442,
+        "final_balance": 0,
+        "money_created": 0,
+        "check": {
+          "negative_balance": 0,
+          "total_diff": 0,
+          "broken_transfers": 0,
+          "orphan_entries": 0,
+          "balance_mismatch": 0
+        }
+      },
+      {
+        "success": 500,
+        "rejected": 300,
+        "seconds": 0.368,
+        "tps": 1358.0,
+        "p50_ms": 9.8,
+        "p95_ms": 11.98,
+        "lock_wait_ms": 5261,
         "final_balance": 0,
         "money_created": 0,
         "check": {
@@ -461,6 +965,14 @@
     "amount": 1000,
     "initial_balance": 500000,
     "affordable": 500,
-    "rounds": 5
+    "rounds": 12
+  },
+  "ratio": {
+    "conditional_vs_for_update": {
+      "ratio": 1.239248644539006,
+      "low": 1.189682426231435,
+      "high": 1.2903894955523154,
+      "rounds": 12
+    }
   }
 }

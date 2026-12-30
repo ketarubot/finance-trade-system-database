@@ -1,0 +1,47 @@
+# 실험 6(서버 전환)과 7(시점 복구)에 쓰는 MySQL 두 대
+name: bank-lab-ha
+
+x-mysql: &mysql
+  image: mysql:8.4.13
+  environment:
+    MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?.env 파일을 먼저 만들어 주세요}
+    TZ: Asia/Seoul
+  cpus: 2
+  mem_limit: 768m
+  healthcheck:
+    test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+    interval: 1s
+    timeout: 3s
+    retries: 120
+
+services:
+  db1:
+    <<: *mysql
+    command: ["--server-id=1"]
+    volumes:
+      - db1-data:/var/lib/mysql
+      - ./mysql/my.cnf:/etc/mysql/conf.d/lab.cnf:ro
+      - ./mysql/ha.cnf:/etc/mysql/conf.d/z-ha.cnf:ro
+
+  db2:
+    <<: *mysql
+    command: ["--server-id=2"]
+    volumes:
+      - db2-data:/var/lib/mysql
+      - ./mysql/my.cnf:/etc/mysql/conf.d/lab.cnf:ro
+      - ./mysql/ha.cnf:/etc/mysql/conf.d/z-ha.cnf:ro
+
+  runner:
+    image: bank-lab-runner
+    environment:
+      DB_HOST: db1
+      DB_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      TZ: Asia/Seoul
+    volumes:
+      - .:/lab
+    working_dir: /lab
+    profiles: ["tools"]
+
+volumes:
+  db1-data:
+  db2-data:

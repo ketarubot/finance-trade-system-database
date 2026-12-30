@@ -1,5 +1,5 @@
 """모든 실험이 함께 쓰는 접속, 초기화, 정합성 검사, 저장 함수."""
-import json, os, statistics, time
+import json, os, random, statistics, time
 from decimal import Decimal
 from pathlib import Path
 import pymysql
@@ -9,9 +9,9 @@ RAW, SQL = ROOT / "results/raw", ROOT / "sql"
 SEED_TRANSFERS = 200_000
 
 
-def connect(db="bank", autocommit=True):
-    return pymysql.connect(host=os.environ["DB_HOST"], user="root", password=os.environ["DB_PASSWORD"],
-                           database=db, autocommit=autocommit, charset="utf8mb4")
+def connect(db="bank", autocommit=True, host=None, **kw):
+    return pymysql.connect(host=host or os.environ["DB_HOST"], user="root", password=os.environ["DB_PASSWORD"],
+                           database=db, autocommit=autocommit, charset="utf8mb4", **kw)
 
 
 def q(conn, sql, args=None):
@@ -91,6 +91,19 @@ def entries(conn, tid, sender, receiver, amount):
 
 def med(xs):
     return statistics.median(xs) if xs else None
+
+
+def ratio_ci(a, b, reps=10_000):
+    """같은 회차끼리 짝지은 비율 a/b의 중앙값과 부트스트랩 95% 신뢰 구간."""
+    rs, rnd = [x / y for x, y in zip(a, b, strict=True)], random.Random(1)
+    ms = sorted(statistics.median(rnd.choices(rs, k=len(rs))) for _ in range(reps))
+    return {"ratio": med(rs), "low": ms[int(reps * .025)], "high": ms[int(reps * .975) - 1], "rounds": len(rs)}
+
+
+def quartiles(xs):
+    """사분위 범위(25%, 75% 지점)."""
+    lo, _, hi = statistics.quantiles(xs, n=4, method="inclusive")
+    return lo, hi
 
 
 def pct(xs, p):

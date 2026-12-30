@@ -1,0 +1,9 @@
+# 복제 실험용 설정
+[mysqld]
+innodb_buffer_pool_size = 256M
+innodb_redo_log_capacity = 128M
+gtid_mode = ON
+enforce_gtid_consistency = ON
+plugin-load-add = semisync_source.so
+plugin-load-add = semisync_replica.so
+skip-replica-start
